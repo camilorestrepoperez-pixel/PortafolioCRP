@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio · Camilo Restrepo</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{
+  --bg:#09090b; --bg2:#0e0e10; --bg3:#141416; --bg4:#1a1a1e; --bg5:#222228;
+  --bdr:rgba(255,255,255,.06); --bdr2:rgba(255,255,255,.10); --bdr3:rgba(255,255,255,.18);
+  --g:#00e676; --gd:rgba(0,230,118,.12); --gs:rgba(0,230,118,.05);
+  --r:#f03e4e; --rd:rgba(240,62,78,.12);
+  --a:#f5a623; --ad:rgba(245,166,35,.12);
+  --b:#4f8ef7; --bd:rgba(79,142,247,.12);
+  --p:#b388ff; --pd:rgba(179,136,255,.12);
+  --c:#06b6d4;
+  --t:#e8eaf0; --t2:#7c84a3; --t3:#3d4460;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+  --display:'Syne',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:4px}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--bdr);padding:.5rem 1.2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:.4rem}
+.logo{font-family:var(--sans);font-weight:700;font-size:.88rem;display:flex;align-items:center;gap:.6rem}
+.ldot{width:7px;height:7px;border-radius:50%;background:var(--g);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.topbar-right{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:.6rem;background:var(--bg4);border:1px solid var(--bdr2);padding:.22rem .55rem;border-radius:5px;color:var(--t2);display:flex;align-items:center;gap:.35rem}
+.pill b{color:var(--t)}
+.pill.live b{color:var(--g)}
+.btn-sm{font-family:var(--mono);font-size:.6rem;padding:.26rem .7rem;border:1px solid var(--bdr2);border-radius:5px;background:var(--bg4);color:var(--t2);cursor:pointer;transition:all .2s}
+.btn-sm:hover{border-color:var(--b);color:var(--b)}
+.btn-sm.save{border-color:rgba(245,166,35,.35);color:var(--a);background:var(--ad)}
+.btn-sm.save:hover{background:var(--a);color:#000}
+#spin{display:inline-block}
+#spin.on{animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ── TABS ── */
+.tabs{background:var(--bg2);border-bottom:1px solid var(--bdr);display:flex;padding:0 1.2rem;overflow-x:auto}
+.tab{font-size:.7rem;font-weight:600;padding:.6rem 1rem;cursor:pointer;border-bottom:2px solid transparent;color:var(--t3);white-space:nowrap;transition:all .2s;letter-spacing:.02em}
+.tab:hover{color:var(--t2)}
+.tab.on{color:var(--b);border-bottom-color:var(--b)}
+.cbadge{display:inline-block;font-size:.55rem;background:var(--bg4);border:1px solid var(--bdr2);border-radius:8px;padding:.03rem .38rem;margin-left:.3rem;color:var(--t3)}
+.tab.on .cbadge{color:var(--b);border-color:rgba(79,142,247,.3)}
+
+/* ── LAYOUT ── */
+.content{padding:1.1rem 1.2rem;max-width:1400px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+
+/* ── API BANNER ── */
+#api-banner{background:#130f00;border-bottom:1px solid rgba(245,166,35,.3);padding:.45rem 1.2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-family:var(--mono);font-size:.62rem}
+#api-banner a{color:var(--b);text-decoration:none}
+#api-key-input{background:var(--bg4);border:1px solid rgba(245,166,35,.4);border-radius:5px;color:var(--t);font-family:var(--mono);font-size:.62rem;padding:.25rem .6rem;width:250px;outline:none}
+#btn-save-key{background:var(--ad);border:1px solid rgba(245,166,35,.35);border-radius:5px;color:var(--a);cursor:pointer;font-family:var(--mono);font-size:.6rem;padding:.25rem .65rem}
+#btn-save-key:hover{background:var(--a);color:#000}
+
+/* ── HERO CARD ── */
+.hero{background:var(--bg2);border:1px solid var(--bdr2);border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem;display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:start}
+.hero-label{font-family:var(--mono);font-size:.57rem;color:var(--b);letter-spacing:.09em;text-transform:uppercase;margin-bottom:.4rem}
+.hero-total{font-family:var(--display);font-size:2.4rem;font-weight:800;line-height:1;letter-spacing:-.025em}
+.hero-sub{font-size:.78rem;color:var(--t2);margin-top:.3rem}
+.hero-pnl{margin-top:.85rem}
+.hero-pnl-label{font-family:var(--mono);font-size:.57rem;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem}
+.hero-pnl-val{font-family:var(--display);font-size:2rem;font-weight:800;line-height:1}
+.hero-pnl-row{display:flex;align-items:center;gap:.6rem;margin-top:.3rem;flex-wrap:wrap}
+.hero-badge{display:inline-block;padding:.22rem .7rem;border-radius:5px;font-family:var(--mono);font-size:.95rem;font-weight:700}
+.hero-right{display:flex;flex-direction:column;gap:.7rem;align-items:flex-end}
+.chart-box{background:var(--bg4);border:1px solid var(--bdr2);border-radius:9px;padding:.65rem .85rem;width:300px}
+.chart-box-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.45rem}
+.chart-box-label{font-family:var(--mono);font-size:.58rem;color:var(--t2)}
+.chart-tabs{display:flex;gap:.3rem}
+.chart-tab{font-family:var(--mono);font-size:.53rem;padding:.14rem .42rem;border-radius:3px;cursor:pointer;border:1px solid var(--bdr);color:var(--t3);transition:all .15s}
+.chart-tab.on{background:var(--bd);border-color:rgba(79,142,247,.3);color:var(--b)}
+.chart-wrap{position:relative;height:80px}
+.phcards{display:grid;grid-template-columns:repeat(4,auto);gap:.45rem}
+.phc{background:var(--bg4);border:1px solid var(--bdr);border-radius:7px;padding:.5rem .8rem;text-align:center;min-width:90px}
+.phc-label{font-family:var(--mono);font-size:.53rem;color:var(--t3);letter-spacing:.05em;text-transform:uppercase}
+.phc-val{font-family:var(--mono);font-size:.82rem;font-weight:700;margin-top:.15rem}
+.phc-sub{font-family:var(--mono);font-size:.52rem;color:var(--t3);margin-top:.1rem}
+
+/* ── CASH POOL ── */
+.cash-pool{background:var(--bg2);border:1px solid rgba(245,166,35,.2);border-radius:9px;padding:.7rem 1.1rem;margin-bottom:.9rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.cp-label{font-family:var(--mono);font-size:.57rem;color:var(--a);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.2rem}
+.cp-val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--a)}
+.cp-sub{font-family:var(--mono);font-size:.57rem;color:var(--t3);margin-top:.1rem}
+.cp-controls{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.cp-input{background:var(--bg4);border:1px solid rgba(245,166,35,.35);border-radius:5px;color:var(--t);font-family:var(--mono);font-size:.62rem;padding:.26rem .55rem;width:150px;outline:none}
+.cp-btn{background:var(--ad);border:1px solid rgba(245,166,35,.3);border-radius:5px;color:var(--a);cursor:pointer;font-family:var(--mono);font-size:.6rem;padding:.26rem .65rem;transition:all .2s}
+.cp-btn:hover{background:var(--a);color:#000}
+
+/* ── ADD BAR ── */
+.add-bar{background:var(--bg2);border:1px dashed var(--bdr2);border-radius:9px;padding:.7rem 1.1rem;margin-bottom:.9rem;display:flex;align-items:flex-end;gap:.6rem;flex-wrap:wrap}
+.add-bar label{font-family:var(--mono);font-size:.57rem;color:var(--t3);display:block;margin-bottom:.22rem}
+.add-bar input,.add-bar select{background:var(--bg4);border:1px solid var(--bdr2);border-radius:5px;color:var(--t);font-family:var(--mono);font-size:.65rem;padding:.28rem .55rem;outline:none;transition:border-color .2s}
+.add-bar input:focus,.add-bar select:focus{border-color:var(--b)}
+.btn-add{background:var(--bd);border:1px solid rgba(79,142,247,.3);border-radius:6px;color:var(--b);cursor:pointer;font-family:var(--mono);font-size:.63rem;font-weight:600;padding:.32rem .85rem;transition:all .2s}
+.btn-add:hover{background:var(--b);color:#fff}
+
+/* ── SECTION HEADER ── */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;padding-bottom:.45rem;border-bottom:1px solid var(--bdr)}
+.sec-title{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t2)}
+.live-badge{display:flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.58rem;color:var(--g)}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--g);animation:pulse 1.5s infinite}
+
+/* ── ASSET CARD ── */
+.ac{background:var(--bg2);border:1px solid var(--bdr2);border-radius:11px;margin-bottom:.85rem;overflow:hidden;transition:border-color .2s}
+.ac:hover{border-color:var(--bdr3)}
+
+.ac-top{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;padding:.9rem 1.2rem;align-items:center;border-bottom:1px solid var(--bdr)}
+.ac-ticker{background:var(--bg4);border:1px solid var(--bdr2);border-radius:7px;padding:.3rem .65rem;font-family:var(--mono);font-size:.82rem;font-weight:700;color:var(--b);min-width:70px;text-align:center}
+.ac-name{font-family:var(--display);font-size:.9rem;font-weight:700;margin-bottom:.15rem}
+.ac-sub{font-family:var(--mono);font-size:.6rem;color:var(--t3)}
+.ac-action{display:inline-block;margin-top:.3rem;padding:.18rem .55rem;border-radius:4px;font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.03em}
+.ac-action.core{background:var(--gd);color:var(--g);border:1px solid rgba(0,230,118,.25)}
+.ac-action.buy{background:var(--bd);color:var(--b);border:1px solid rgba(79,142,247,.25)}
+.ac-action.hold{background:var(--bg4);color:var(--t2);border:1px solid var(--bdr2)}
+.ac-action.reduce{background:var(--ad);color:var(--a);border:1px solid rgba(245,166,35,.25)}
+.ac-action.sell{background:var(--rd);color:var(--r);border:1px solid rgba(240,62,78,.3)}
+.ac-price-block{text-align:right}
+.ac-price{font-family:var(--mono);font-size:1.05rem;font-weight:700}
+.ac-price-sub{font-family:var(--mono);font-size:.58rem;color:var(--t3);margin-top:.2rem}
+.ac-status{font-family:var(--mono);font-size:.57rem;margin-top:.18rem}
+.ac-manual-btn{font-family:var(--mono);font-size:.57rem;padding:.18rem .45rem;border:1px solid rgba(245,166,35,.35);border-radius:4px;background:var(--ad);color:var(--a);cursor:pointer;margin-top:.25rem;display:block}
+.ac-rationale{font-family:var(--mono);font-size:.57rem;color:var(--t3);margin-top:.2rem}
+
+.ac-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--bdr)}
+.ac-stat{padding:.65rem 1rem;border-right:1px solid var(--bdr)}
+.ac-stat:last-child{border-right:none}
+.ac-stat-label{font-family:var(--mono);font-size:.56rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.ac-stat-val{font-family:var(--mono);font-size:.88rem;font-weight:700}
+.ac-stat-sub{font-family:var(--mono);font-size:.57rem;color:var(--t3);margin-top:.1rem}
+
+.ac-mini-chart{padding:.55rem 1.1rem .6rem;border-bottom:1px solid var(--bdr);background:var(--bg3)}
+.mc-tabs{display:flex;gap:.3rem;margin-bottom:.4rem}
+.mc-wrap{position:relative;height:52px}
+
+.ac-pnl{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--bdr)}
+.pnl-block{padding:.8rem 1.2rem}
+.pnl-block:first-child{border-right:1px solid var(--bdr)}
+.pnl-label{font-family:var(--mono);font-size:.57rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+.pnl-val{font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1}
+.pnl-pct{display:inline-block;padding:.2rem .6rem;border-radius:5px;font-family:var(--mono);font-size:.88rem;font-weight:700;margin-top:.3rem}
+.pos .pnl-val{color:var(--g)} .pos .pnl-pct{background:var(--gd);color:var(--g)}
+.neg .pnl-val{color:var(--r)} .neg .pnl-pct{background:var(--rd);color:var(--r)}
+
+.ac-tesis{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--bdr)}
+.tb{padding:.8rem 1.1rem;border-right:1px solid var(--bdr)}
+.tb:last-child{border-right:none}
+.tb-hd{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+.tb-text{font-size:.73rem;color:var(--t2);line-height:1.6}
+.tb.tesis-bg{background:var(--gs)}
+.tb.strat-bg{background:var(--bg3)}
+
+.ac-targets{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--bdr)}
+.target-block{padding:.75rem 1.1rem;border-right:1px solid var(--bdr)}
+.target-block:last-child{border-right:none}
+.target-hd{font-family:var(--mono);font-size:.57rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4rem}
+.target-box{border-radius:7px;padding:.5rem .75rem;display:flex;align-items:center;gap:.55rem}
+.target-box.buy-box{background:var(--bd);border:1px solid rgba(79,142,247,.25)}
+.target-box.stop-box{background:var(--rd);border:1px solid rgba(240,62,78,.3)}
+.target-icon{font-size:.9rem}
+.target-label{font-family:var(--mono);font-size:.56rem;color:var(--t2);text-transform:uppercase;letter-spacing:.04em}
+.target-price{font-family:var(--mono);font-size:1rem;font-weight:700}
+.target-price.bc{color:var(--b)} .target-price.rc{color:var(--r)}
+.target-sub{font-family:var(--mono);font-size:.56rem;color:var(--t3);margin-top:.1rem}
+
+.ac-scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.7rem 1.1rem;border-bottom:1px solid var(--bdr)}
+.sc{background:var(--bg4);border:1px solid var(--bdr);border-radius:6px;padding:.45rem .65rem;text-align:center}
+.sc.bear{border-color:rgba(240,62,78,.2)} .sc.base{border-color:rgba(79,142,247,.2)} .sc.bull{border-color:rgba(0,230,118,.2)}
+.sc-label{font-family:var(--mono);font-size:.54rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);margin-bottom:.2rem}
+.sc-val{font-family:var(--mono);font-size:.92rem;font-weight:700}
+.sc.bear .sc-val{color:var(--r)} .sc.base .sc-val{color:var(--b)} .sc.bull .sc-val{color:var(--g)}
+.sc-cop{font-family:var(--mono);font-size:.55rem;color:var(--t3)}
+
+.ac-actions{display:flex;gap:.45rem;padding:.65rem 1.1rem;flex-wrap:wrap;align-items:center}
+.ac-btn{font-family:var(--mono);font-size:.58rem;padding:.27rem .7rem;border-radius:5px;cursor:pointer;border:1px solid var(--bdr2);background:var(--bg4);color:var(--t2);transition:all .2s}
+.ac-btn.buy-btn{background:var(--bd);border-color:rgba(79,142,247,.3);color:var(--b)}
+.ac-btn.buy-btn:hover{background:var(--b);color:#fff}
+.ac-btn.sell-btn{background:var(--rd);border-color:rgba(240,62,78,.3);color:var(--r)}
+.ac-btn.sell-btn:hover{background:var(--r);color:#fff}
+.ac-btn:hover{border-color:var(--bdr3)}
+
+/* ── FONDOS ── */
+.fondo-card{background:var(--bg2);border:1px solid var(--bdr2);border-radius:11px;margin-bottom:.85rem;overflow:hidden}
+.fc-top{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.2rem;border-bottom:1px solid var(--bdr)}
+.fc-name{font-size:.88rem;font-weight:600}
+.fc-sub{font-family:var(--mono);font-size:.6rem;color:var(--t3);margin-top:.12rem}
+.fc-badge{font-family:var(--mono);font-size:.58rem;padding:.18rem .5rem;border-radius:4px;margin-right:.4rem}
+.fc-metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--bdr)}
+.fc-metric{padding:.65rem 1rem;border-right:1px solid var(--bdr)}
+.fc-metric:last-child{border-right:none}
+.fc-ml{font-family:var(--mono);font-size:.55rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.fc-mv{font-family:var(--mono);font-size:.88rem;font-weight:700}
+.fc-mv-sub{font-family:var(--mono);font-size:.56rem;color:var(--t3);margin-top:.1rem}
+.fc-edit{padding:.75rem 1.1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}
+.fc-edit label{font-family:var(--mono);font-size:.57rem;color:var(--t2);display:block;margin-bottom:.2rem}
+.fc-edit input{background:var(--bg4);border:1px solid var(--bdr2);border-radius:5px;color:var(--t);font-family:var(--mono);font-size:.65rem;padding:.26rem .55rem;outline:none;width:160px}
+.fc-edit input:focus{border-color:var(--b)}
+.btn-save-fondo{background:var(--gd);border:1px solid rgba(0,230,118,.3);border-radius:5px;color:var(--g);cursor:pointer;font-family:var(--mono);font-size:.6rem;padding:.28rem .75rem;transition:all .2s}
+.btn-save-fondo:hover{background:var(--g);color:#000}
+.btn-liquidar{background:var(--rd);border:1px solid rgba(240,62,78,.3);border-radius:5px;color:var(--r);cursor:pointer;font-family:var(--mono);font-size:.58rem;padding:.24rem .6rem;transition:all .2s}
+.btn-liquidar:hover{background:var(--r);color:#fff}
+
+/* ── RESUMEN NET WORTH ── */
+.nw-card{background:var(--bg2);border:1px solid var(--bdr2);border-radius:13px;padding:1.6rem 1.8rem;margin-bottom:1rem}
+.nw-label{font-family:var(--mono);font-size:.58rem;color:var(--b);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.nw-total{font-family:var(--display);font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.025em}
+.nw-usd{font-family:var(--mono);font-size:1.25rem;font-weight:600;color:var(--b);margin-top:.35rem}
+.nw-meta{font-family:var(--mono);font-size:.58rem;color:var(--t3);margin-top:.25rem}
+.nw-divider{height:1px;background:var(--bdr);margin:1rem 0}
+.nw-pnl-row{display:flex;align-items:flex-start;gap:2.5rem;flex-wrap:wrap}
+.nw-pnl-label{font-family:var(--mono);font-size:.57rem;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem}
+.nw-pnl-val{font-family:var(--display);font-size:1.85rem;font-weight:800;line-height:1}
+.nw-pnl-badge{display:inline-block;padding:.18rem .55rem;border-radius:5px;font-family:var(--mono);font-size:.76rem;font-weight:700;margin-top:.3rem}
+.nw-cap{margin-left:auto;text-align:right}
+.nw-cap-label{font-family:var(--mono);font-size:.57rem;color:var(--t3);letter-spacing:.04em;margin-bottom:.3rem}
+.nw-cap-val{font-family:var(--mono);font-size:.92rem;font-weight:700}
+.nw-cap-sub{font-family:var(--mono);font-size:.72rem;color:var(--b);margin-top:.18rem}
+.port-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:1.1rem}
+.port-card{background:var(--bg3);border:1px solid var(--bdr2);border-radius:9px;padding:.75rem .95rem}
+.port-card-hd{display:flex;align-items:center;gap:.4rem;margin-bottom:.45rem}
+.port-dot{width:6px;height:6px;border-radius:50%}
+.port-card-label{font-family:var(--mono);font-size:.57rem;color:var(--t3);letter-spacing:.06em;text-transform:uppercase}
+.port-card-val{font-family:var(--mono);font-size:1.1rem;font-weight:700}
+.port-card-sub{font-family:var(--mono);font-size:.6rem;color:var(--t2);margin-top:.12rem}
+.port-card-pnl{font-family:var(--mono);font-size:.7rem;font-weight:700;margin-top:.45rem}
+
+/* ── ALLOC ── */
+.alloc-section{background:var(--bg2);border:1px solid var(--bdr2);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1rem}
+.alloc-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.55rem}
+.alloc-row:last-child{margin-bottom:0}
+.alloc-name{font-family:var(--mono);font-size:.65rem;color:var(--t2);min-width:115px}
+.alloc-bar{flex:1;height:3px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.alloc-fill{height:100%;border-radius:2px;transition:width .5s}
+.alloc-pct{font-family:var(--mono);font-size:.62rem;color:var(--t);min-width:34px;text-align:right}
+
+/* ── WATCHLIST ── */
+.wl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1rem}
+.wl-card{background:var(--bg2);border:1px solid var(--bdr2);border-radius:11px;padding:.95rem 1.1rem;position:relative}
+.wl-card.inzone{border-color:rgba(0,230,118,.3)}
+.wl-rank{position:absolute;top:.8rem;left:.9rem;font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--t3);opacity:.45}
+.wl-inner{padding-left:2rem}
+.wl-ticker{font-size:.85rem;font-weight:700;color:var(--b);display:flex;align-items:center;gap:.5rem;margin-bottom:.15rem;flex-wrap:wrap}
+.wl-name{font-size:.82rem;font-weight:600}
+.wl-desc{font-size:.68rem;color:var(--t2);line-height:1.55;margin-top:.25rem;margin-bottom:.75rem}
+.wl-price-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem;padding-top:.65rem;border-top:1px solid var(--bdr)}
+.wl-price-now{font-family:var(--mono);font-size:1.35rem;font-weight:700}
+.wl-price-change{font-family:var(--mono);font-size:.63rem;margin-top:.12rem}
+.wl-zone{background:var(--bg4);border:1px solid var(--bdr);border-radius:6px;padding:.48rem .72rem;min-width:145px}
+.wl-zone-label{font-family:var(--mono);font-size:.55rem;color:var(--b);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.18rem}
+.wl-zone-range{font-family:var(--mono);font-size:.92rem;font-weight:700}
+.wl-zone-target{font-family:var(--mono);font-size:.56rem;color:var(--t3);margin-top:.15rem}
+.wl-score-bar{height:2px;background:var(--bg4);border-radius:2px;margin-top:.65rem}
+.wl-score-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--b),var(--g))}
+.wl-score-label{font-family:var(--mono);font-size:.56rem;color:var(--t2);text-align:right;margin-top:.2rem}
+.wl-action-btn{display:block;width:100%;margin-top:.6rem;padding:.42rem;text-align:center;font-family:var(--mono);font-size:.6rem;border-radius:5px;cursor:pointer;transition:all .2s}
+.wl-action-btn.buy{background:var(--gd);border:1px solid rgba(0,230,118,.25);color:var(--g)}
+.wl-action-btn.buy:hover{background:var(--g);color:#000}
+.wl-action-btn.watch{background:var(--bg4);border:1px solid var(--bdr2);color:var(--t2)}
+.wl-timing{font-family:var(--mono);font-size:.57rem;color:var(--t3);margin-top:.4rem}
+.badge-alta{background:var(--ad);color:var(--a);border:1px solid rgba(245,166,35,.25);border-radius:4px;padding:.1rem .42rem;font-size:.56rem;font-family:var(--mono)}
+.badge-media{background:var(--cd);color:var(--c);border:1px solid rgba(6,182,212,.25);border-radius:4px;padding:.1rem .42rem;font-size:.56rem;font-family:var(--mono)}
+.badge-zona{background:var(--gd);color:var(--g);border:1px solid rgba(0,230,118,.25);border-radius:4px;padding:.1rem .42rem;font-size:.56rem;font-family:var(--mono)}
+
+/* ── REBALANCEO ── */
+.rebal-ai{background:var(--bg2);border:1px solid rgba(179,136,255,.2);border-radius:9px;padding:.9rem 1.1rem;margin-bottom:1rem}
+.rebal-ai-label{font-family:var(--mono);font-size:.57rem;color:var(--p);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem}
+.rebal-ai-text{font-size:.73rem;color:var(--t2);line-height:1.7}
+.rebal-table{background:var(--bg2);border:1px solid var(--bdr2);border-radius:9px;overflow:hidden;margin-bottom:1rem}
+.rebal-hdr,.rebal-row{display:grid;grid-template-columns:75px 1fr 100px 115px 85px 95px;gap:.5rem;padding:.6rem .95rem;align-items:center}
+.rebal-hdr{background:var(--bg4);border-bottom:1px solid var(--bdr);font-family:var(--mono);font-size:.57rem;color:var(--t3);letter-spacing:.05em;text-transform:uppercase}
+.rebal-row{border-bottom:1px solid var(--bdr);transition:background .15s}
+.rebal-row:last-child{border-bottom:none}
+.rebal-row:hover{background:var(--bg3)}
+.rebal-ticker{font-family:var(--mono);font-size:.75rem;font-weight:700;color:var(--b)}
+.rebal-thesis{font-size:.67rem;color:var(--t2);line-height:1.4}
+.rebal-price{font-family:var(--mono);font-size:.75rem;font-weight:600}
+.rebal-range{font-family:var(--mono);font-size:.68rem;color:var(--b)}
+.rebal-buy{background:var(--gd);border:1px solid rgba(0,230,118,.25);border-radius:4px;padding:.18rem .48rem;font-family:var(--mono);font-size:.6rem;color:var(--g)}
+.rebal-reduce{background:var(--ad);border:1px solid rgba(245,166,35,.25);border-radius:4px;padding:.18rem .48rem;font-family:var(--mono);font-size:.6rem;color:var(--a)}
+.rebal-hold{background:var(--bg4);border:1px solid var(--bdr);border-radius:4px;padding:.18rem .48rem;font-family:var(--mono);font-size:.6rem;color:var(--t3)}
+.rebal-conv-alta{color:var(--g);font-family:var(--mono);font-size:.62rem}
+.rebal-conv-media{color:var(--a);font-family:var(--mono);font-size:.62rem}
+.rebal-conv-baja{color:var(--t3);font-family:var(--mono);font-size:.62rem}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.on{display:flex}
+.modal{background:var(--bg3);border:1px solid var(--bdr3);border-radius:13px;padding:1.4rem;width:400px;max-width:95vw}
+.modal-title{font-size:.88rem;font-weight:700;margin-bottom:1rem}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.9rem}
+.mf{display:flex;flex-direction:column;gap:.25rem}
+.mf label{font-family:var(--mono);font-size:.58rem;color:var(--t2);text-transform:uppercase;letter-spacing:.04em}
+.mf input,.mf select{background:var(--bg4);border:1px solid var(--bdr2);border-radius:6px;color:var(--t);font-family:var(--mono);font-size:.7rem;padding:.42rem .6rem;outline:none;transition:border-color .2s}
+.mf input:focus,.mf select:focus{border-color:var(--b)}
+.modal-btns{display:flex;gap:.55rem;margin-top:.9rem}
+.mbtn{flex:1;font-family:var(--mono);font-size:.65rem;padding:.42rem;border-radius:6px;cursor:pointer;border:1px solid var(--bdr2);background:var(--bg4);color:var(--t2);transition:all .2s}
+.mbtn.primary{background:var(--bd);border-color:rgba(79,142,247,.35);color:var(--b)}
+.mbtn.primary:hover{background:var(--b);color:#fff}
+.mbtn.danger{background:var(--rd);border-color:rgba(240,62,78,.3);color:var(--r)}
+.mbtn.danger:hover{background:var(--r);color:#fff}
+
+/* ── SORT BAR ── */
+.sort-bar{background:var(--bg2);border:1px solid var(--bdr2);border-radius:9px;padding:.6rem 1rem;margin-bottom:.9rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.sort-label{font-family:var(--mono);font-size:.6rem;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
+.sort-icon{font-size:.75rem}
+.sort-btn{font-family:var(--mono);font-size:.63rem;padding:.3rem .75rem;border-radius:6px;border:1px solid var(--bdr2);background:var(--bg4);color:var(--t2);cursor:pointer;transition:all .2s}
+.sort-btn:hover{border-color:var(--b);color:var(--b)}
+.sort-btn.on{background:var(--bd);border-color:rgba(79,142,247,.35);color:var(--b)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.1rem;right:1.1rem;background:var(--bg3);border:1px solid var(--bdr3);border-radius:8px;padding:.6rem 1rem;font-family:var(--mono);font-size:.68rem;z-index:500;opacity:0;transform:translateY(6px);transition:all .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateY(0)}
+.toast.g{border-color:rgba(0,230,118,.4);color:var(--g)}
+.toast.r{border-color:rgba(240,62,78,.4);color:var(--r)}
+.toast.a{border-color:rgba(245,166,35,.4);color:var(--a)}
+.toast.b{border-color:rgba(79,142,247,.4);color:var(--b)}
+</style>
+</head>
+<body>
+
+<!-- API BANNER -->
+<div id="api-banner">
+  <span style="color:var(--a)">⚡ Finnhub API Key para precios live</span>
+  <span style="color:var(--t2)">Gratis en <a href="https://finnhub.io" target="_blank">finnhub.io</a> → Dashboard → API Key</span>
+  <input id="api-key-input" placeholder="Pega tu API Key aquí (ej: d0abc123...)">
+  <button id="btn-save-key" onclick="saveApiKey()">Activar</button>
+  <button onclick="document.getElementById('api-banner').style.display='none'" style="background:transparent;border:1px solid var(--bdr2);border-radius:4px;color:var(--t3);cursor:pointer;font-family:var(--mono);font-size:.58rem;padding:.2rem .45rem">✕</button>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo"><div class="ldot"></div>Portfolio · Camilo Restrepo</div>
+  <div class="topbar-right">
+    <div class="pill">TRM <b id="p-trm">$4,092</b></div>
+    <div class="pill live">BTC <b id="p-btc">—</b></div>
+    <div class="pill">ARQ <b id="p-arq-pill">—</b></div>
+    <div class="pill">Total <b id="p-total">—</b></div>
+    <div class="pill"><b id="p-mkt" style="color:var(--g)">● —</b></div>
+    <div class="pill"><b id="p-time" style="color:var(--t2)">NYC —</b></div>
+    <div class="pill">API <b id="p-api" style="color:var(--t3)">Sin key</b></div>
+    <button class="btn-sm" onclick="doRefresh()"><span id="spin">↻</span> Actualizar</button>
+    <button class="btn-sm save" onclick="saveHTML()">💾 Guardar HTML</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab on" onclick="showTab('trii',this)">01 · Trii COP <span class="cbadge" id="cnt-trii">9</span></div>
+  <div class="tab" onclick="showTab('arq',this)">02 · ARQ USD <span class="cbadge" id="cnt-arq">9</span></div>
+  <div class="tab" onclick="showTab('cripto',this)">03 · Cripto <span class="cbadge">3</span></div>
+  <div class="tab" onclick="showTab('fondos',this)">04 · Fondos <span class="cbadge" id="cnt-fondos">5</span></div>
+  <div class="tab" onclick="showTab('resumen',this)">05 · Resumen</div>
+</div>
+
+<div class="content">
+
+<!-- ═══ TRII ═══ -->
+<div class="panel on" id="p-trii">
+  <div class="hero">
+    <div>
+      <div class="hero-label">Trii · COP · Acciones en USD vía Trii · TRM entrada $3,711.71</div>
+      <div class="hero-total" id="h-trii-total">—</div>
+      <div class="hero-sub" id="h-trii-sub">COP · Valor actual</div>
+      <div class="hero-pnl">
+        <div class="hero-pnl-label">Ganancia / Pérdida</div>
+        <div class="hero-pnl-val" id="h-trii-pnl">—</div>
+        <div class="hero-pnl-row">
+          <span class="hero-badge" id="h-trii-badge">—</span>
+          <span style="font-family:var(--mono);font-size:.68rem;color:var(--t2)" id="h-trii-pnl-usd">— USD</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="chart-box">
+        <div class="chart-box-top">
+          <span class="chart-box-label">Portafolio Trii</span>
+          <div class="chart-tabs">
+            <span class="chart-tab on" onclick="switchHeroChart('trii',this,'1W')">1S</span>
+            <span class="chart-tab" onclick="switchHeroChart('trii',this,'1M')">1M</span>
+            <span class="chart-tab" onclick="switchHeroChart('trii',this,'3M')">3M</span>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="hc-trii"></canvas></div>
+      </div>
+      <div class="phcards">
+        <div class="phc"><div class="phc-label">Capital COP</div><div class="phc-val" id="h-trii-cap">—</div><div class="phc-sub" id="h-trii-cap-usd">— USD</div></div>
+        <div class="phc"><div class="phc-label">Valor Actual</div><div class="phc-val" style="color:var(--g)" id="h-trii-act">—</div></div>
+        <div class="phc"><div class="phc-label">Días</div><div class="phc-val" style="color:var(--b)" id="h-trii-dias">—</div></div>
+        <div class="phc"><div class="phc-label">Cash COP</div><div class="phc-val" style="color:var(--a)" id="h-trii-cash">$0</div></div>
+        <div class="phc"><div class="phc-label">Risk Score</div><div class="phc-val" style="color:var(--a)">52/100</div><div class="phc-sub">Moderado</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cash-pool">
+    <div><div class="cp-label">⚡ Cash COP Disponible</div><div class="cp-val" id="cp-trii-val">$0 COP</div><div class="cp-sub" id="cp-trii-usd">≈ $0 USD</div></div>
+    <div class="cp-controls">
+      <input class="cp-input" id="cp-trii-input" type="number" placeholder="Monto COP...">
+      <button class="cp-btn" onclick="depositCash('trii')">+ Depositar</button>
+      <button class="cp-btn" onclick="cashOut('trii')" style="background:var(--rd);border-color:rgba(240,62,78,.3);color:var(--r)">🏧 Cashout</button>
+      <button class="cp-btn" onclick="toast('Usa Engrosar en la posición deseada','b')">💸 Desplegar</button>
+    </div>
+  </div>
+  <div class="add-bar">
+    <span style="font-family:var(--mono);font-size:.63rem;font-weight:700;color:var(--t2)">+ Nueva posición:</span>
+    <div><label>Ticker</label><input id="nt-ticker" placeholder="NKECO" style="width:85px;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"></div>
+    <div><label>Nombre</label><input id="nt-name" placeholder="Nike" style="width:130px"></div>
+    <div><label>Precio entrada COP</label><input id="nt-entry" type="number" placeholder="130000" style="width:120px"></div>
+    <div><label>Unidades</label><input id="nt-units" type="number" placeholder="1" step="0.0001" style="width:80px"></div>
+    <button class="btn-add" onclick="addPos('trii')">Agregar ➜</button>
+  </div>
+  <div class="sort-bar">
+    <div class="sort-label"><span class="sort-icon">📊</span> ORDENAR POR RENTABILIDAD:</div>
+    <button class="sort-btn on" id="sort-trii-def" onclick="setSort('trii','default',this)">Por defecto</button>
+    <button class="sort-btn" id="sort-trii-desc" onclick="setSort('trii','desc',this)">▼ Mayor a menor %</button>
+    <button class="sort-btn" id="sort-trii-asc" onclick="setSort('trii','asc',this)">▲ Menor a mayor %</button>
+  </div>
+  <div class="sec-hd"><span class="sec-title">Posiciones Activas</span><div class="live-badge"><div class="live-dot"></div>LIVE · Finnhub</div></div>
+  <div id="trii-cards"></div>
+</div>
+
+<!-- ═══ ARQ ═══ -->
+<div class="panel" id="p-arq">
+  <div class="hero">
+    <div>
+      <div class="hero-label">ARQ · USD · Charles Schwab · Entrada 11 May 2026 · TRM $3,714.00</div>
+      <div class="hero-total" id="h-arq-total">—</div>
+      <div class="hero-sub" id="h-arq-sub">USD · Valor actual</div>
+      <div class="hero-pnl">
+        <div class="hero-pnl-label">Ganancia / Pérdida USD</div>
+        <div class="hero-pnl-val" id="h-arq-pnl">—</div>
+        <div class="hero-pnl-row">
+          <span class="hero-badge" id="h-arq-badge">—</span>
+          <span style="font-family:var(--mono);font-size:.68rem;color:var(--t2)" id="h-arq-pnl-cop">— COP</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="chart-box">
+        <div class="chart-box-top">
+          <span class="chart-box-label">Portafolio ARQ</span>
+          <div class="chart-tabs">
+            <span class="chart-tab on" onclick="switchHeroChart('arq',this,'1W')">1S</span>
+            <span class="chart-tab" onclick="switchHeroChart('arq',this,'1M')">1M</span>
+            <span class="chart-tab" onclick="switchHeroChart('arq',this,'3M')">3M</span>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="hc-arq"></canvas></div>
+      </div>
+      <div class="phcards">
+        <div class="phc"><div class="phc-label">Capital USD</div><div class="phc-val" id="h-arq-cap">$13,870</div></div>
+        <div class="phc"><div class="phc-label">Valor Actual</div><div class="phc-val" style="color:var(--g)" id="h-arq-act">—</div></div>
+        <div class="phc"><div class="phc-label">⚡ NVDA</div><div class="phc-val" style="color:var(--a)">May 20</div></div>
+        <div class="phc"><div class="phc-label">Cash USD</div><div class="phc-val" style="color:var(--a)" id="h-arq-cash">$0</div></div>
+        <div class="phc"><div class="phc-label">Risk Score</div><div class="phc-val" style="color:var(--r)">68/100</div><div class="phc-sub">Alto</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cash-pool">
+    <div><div class="cp-label">⚡ Cash USD Disponible</div><div class="cp-val" id="cp-arq-val">$0 USD</div><div class="cp-sub" id="cp-arq-cop">≈ $0 COP</div></div>
+    <div class="cp-controls">
+      <input class="cp-input" id="cp-arq-input" type="number" placeholder="Monto USD..." step="0.01">
+      <button class="cp-btn" onclick="depositCash('arq')">+ Depositar</button>
+      <button class="cp-btn" onclick="cashOut('arq')" style="background:var(--rd);border-color:rgba(240,62,78,.3);color:var(--r)">🏧 Cashout</button>
+      <button class="cp-btn" onclick="toast('Usa Engrosar en la posición deseada','b')">💸 Desplegar</button>
+      <button class="cp-btn" onclick="toast('Vende posición y elige SGOV','b')">→ SGOV</button>
+    </div>
+  </div>
+  <div class="add-bar">
+    <span style="font-family:var(--mono);font-size:.63rem;font-weight:700;color:var(--t2)">+ Nueva posición:</span>
+    <div><label>Ticker</label><input id="na-ticker" placeholder="GOOG" style="width:85px;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"></div>
+    <div><label>Nombre</label><input id="na-name" placeholder="Alphabet" style="width:130px"></div>
+    <div><label>Precio entrada USD</label><input id="na-entry" type="number" placeholder="172.50" style="width:120px"></div>
+    <div><label>Unidades</label><input id="na-units" type="number" placeholder="1" step="0.0001" style="width:80px"></div>
+    <button class="btn-add" onclick="addPos('arq')">Agregar ➜</button>
+  </div>
+  <div class="sort-bar">
+    <div class="sort-label"><span class="sort-icon">📊</span> ORDENAR POR RENTABILIDAD:</div>
+    <button class="sort-btn on" id="sort-arq-def" onclick="setSort('arq','default',this)">Por defecto</button>
+    <button class="sort-btn" id="sort-arq-desc" onclick="setSort('arq','desc',this)">▼ Mayor a menor %</button>
+    <button class="sort-btn" id="sort-arq-asc" onclick="setSort('arq','asc',this)">▲ Menor a mayor %</button>
+  </div>
+  <div class="sec-hd"><span class="sec-title">Posiciones Activas</span><div class="live-badge"><div class="live-dot"></div>LIVE · Finnhub USD</div></div>
+  <div id="arq-cards"></div>
+</div>
+
+<!-- ═══ CRIPTO ═══ -->
+<div class="panel" id="p-cripto">
+  <div class="hero" style="grid-template-columns:1fr">
+    <div>
+      <div class="hero-label">Cripto · Exposición directa · CoinGecko Live</div>
+      <div class="hero-total" id="h-cryp-total">—</div>
+      <div class="hero-sub" id="h-cryp-sub">USD · Valor actual</div>
+      <div class="hero-pnl">
+        <div class="hero-pnl-label">Ganancia / Pérdida USD</div>
+        <div class="hero-pnl-val" id="h-cryp-pnl">—</div>
+        <div class="hero-pnl-row">
+          <span class="hero-badge" id="h-cryp-badge">—</span>
+          <span style="font-family:var(--mono);font-size:.68rem;color:var(--t2)" id="h-cryp-cop">— COP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="add-bar">
+    <span style="font-family:var(--mono);font-size:.63rem;font-weight:700;color:var(--t2)">+ Nueva cripto:</span>
+    <div><label>CoinGecko ID</label><input id="nc-id" placeholder="bitcoin" style="width:110px"></div>
+    <div><label>Ticker</label><input id="nc-ticker" placeholder="BTC" style="width:75px;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"></div>
+    <div><label>Nombre</label><input id="nc-name" placeholder="Bitcoin" style="width:110px"></div>
+    <div><label>Precio entrada USD</label><input id="nc-entry" type="number" placeholder="80000" style="width:115px"></div>
+    <div><label>Cantidad</label><input id="nc-units" type="number" placeholder="0.1" step="0.00000001" style="width:90px"></div>
+    <button class="btn-add" onclick="addCrypto()">Agregar ➜</button>
+  </div>
+  <div class="sec-hd"><span class="sec-title">Posiciones Cripto</span><div class="live-badge"><div class="live-dot"></div>LIVE · CoinGecko</div></div>
+  <div id="cripto-cards"></div>
+</div>
+
+<!-- ═══ FONDOS ═══ -->
+<div class="panel" id="p-fondos">
+  <div class="hero" style="grid-template-columns:1fr">
+    <div>
+      <div class="hero-label">Fondos COP · Valores manuales</div>
+      <div class="hero-total" id="h-fond-total">—</div>
+      <div class="hero-sub" id="h-fond-sub">COP · Valor actual</div>
+      <div class="hero-pnl">
+        <div class="hero-pnl-label">Ganancia / Pérdida COP</div>
+        <div class="hero-pnl-val" id="h-fond-pnl">—</div>
+        <div class="hero-pnl-row">
+          <span class="hero-badge" id="h-fond-badge">—</span>
+          <span style="font-family:var(--mono);font-size:.68rem;color:var(--t2)" id="h-fond-usd">— USD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="add-bar">
+    <span style="font-family:var(--mono);font-size:.63rem;font-weight:700;color:var(--t2)">+ Nuevo fondo:</span>
+    <div><label>Nombre</label><input id="nf-name" placeholder="Fondo de Acciones" style="width:170px"></div>
+    <div><label>Tipo</label><select id="nf-tipo" style="width:125px;background:var(--bg4);border:1px solid var(--bdr2);border-radius:5px;color:var(--t);font-family:var(--mono);font-size:.65rem;padding:.28rem .5rem;outline:none"><option>Renta Fija</option><option>Variable</option><option>Real Estate</option><option>Monetario</option><option>Pensión Vol.</option><option>Mixto</option></select></div>
+    <div><label>Entidad</label><input id="nf-entidad" placeholder="Skandia" style="width:105px"></div>
+    <div><label>Entrada COP</label><input id="nf-entrada" type="number" placeholder="10000000" style="width:120px"></div>
+    <div><label>Actual COP</label><input id="nf-actual" type="number" placeholder="10500000" style="width:120px"></div>
+    <div><label>Notas</label><input id="nf-notas" placeholder="Descripción..." style="width:155px"></div>
+    <button class="btn-add" onclick="addFondo()">Agregar ➜</button>
+  </div>
+  <div class="sec-hd"><span class="sec-title">Fondos Activos</span></div>
+  <div id="fondos-cards"></div>
+</div>
+
+<!-- ═══ RESUMEN ═══ -->
+<div class="panel" id="p-resumen">
+  <div class="nw-card">
+    <div class="nw-label">Patrimonio Total · Net Worth · Mayo 2026</div>
+    <div class="nw-total" id="nw-total-cop">—</div>
+    <div class="nw-usd" id="nw-total-usd">≈ — USD</div>
+    <div class="nw-meta" id="nw-meta">TRM: $— · Actualizado: —</div>
+    <div class="nw-divider"></div>
+    <div class="nw-pnl-row">
+      <div>
+        <div class="nw-pnl-label">Ganancia/Pérdida COP</div>
+        <div class="nw-pnl-val" id="nw-pnl-cop">—</div>
+        <span class="nw-pnl-badge" id="nw-badge-cop">—</span>
+      </div>
+      <div>
+        <div class="nw-pnl-label">Ganancia/Pérdida USD</div>
+        <div class="nw-pnl-val" id="nw-pnl-usd">—</div>
+        <span class="nw-pnl-badge" id="nw-badge-usd">—</span>
+      </div>
+      <div class="nw-cap">
+        <div class="nw-cap-label">Capital total invertido</div>
+        <div class="nw-cap-val" id="nw-cap-cop">—</div>
+        <div class="nw-cap-sub" id="nw-cap-usd">— USD</div>
+      </div>
+    </div>
+    <div class="port-cards" id="nw-port-cards"></div>
+  </div>
+  <!-- DISTRIBUTION CHART (imagen 2) -->
+  <div id="dist-section" style="background:var(--bg2);border:1px solid var(--bdr2);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1rem">
+    <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:1rem">
+      <span style="font-size:1rem">📊</span>
+      <span style="font-family:var(--display);font-size:1.1rem;font-weight:700">Distribución Actual del Patrimonio</span>
+    </div>
+    <!-- Stacked bar -->
+    <div id="dist-bar" style="display:flex;border-radius:8px;overflow:hidden;height:42px;margin-bottom:1rem"></div>
+    <!-- Legend -->
+    <div id="dist-legend" style="display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem"></div>
+  </div>
+
+  <!-- MONTHLY CUTS (cortes al 4 de cada mes) -->
+  <div style="background:var(--bg2);border:1px solid var(--bdr2);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem">
+    <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem">
+      <span>📅</span>
+      <span style="font-family:var(--display);font-size:1rem;font-weight:700">Cortes Mensuales — Día 4</span>
+      <span style="font-family:var(--mono);font-size:.6rem;color:var(--t3);margin-left:.5rem">Snapshot del patrimonio al 4 de cada mes</span>
+    </div>
+    <div id="monthly-cuts" style="display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem"></div>
+  </div>
+
+  <!-- PROJECTIONS 12M (imagen 3) -->
+  <div style="background:var(--bg2);border:1px solid var(--bdr2);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1rem">
+    <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:1rem">
+      <span>📈</span>
+      <span style="font-family:var(--display);font-size:1.1rem;font-weight:700">Proyecciones a 12 Meses · Mayo 2027</span>
+    </div>
+    <div id="proj-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.2rem"></div>
+    <!-- Balanceo estratégico -->
+    <div style="margin-top:.5rem">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem">
+        <span>⚖️</span>
+        <span style="font-family:var(--display);font-size:1rem;font-weight:700">Sugerencias de Balanceo — Para lograr +20% anual</span>
+      </div>
+      <div id="bal-table" style="background:var(--bg3);border:1px solid var(--bdr);border-radius:9px;overflow:hidden"></div>
+    </div>
+  </div>
+
+  <div class="alloc-section">
+    <div class="sec-hd" style="margin-bottom:.7rem"><span class="sec-title">Allocación Sectorial</span></div>
+    <div id="alloc-bars"></div>
+  </div>
+  <div class="sec-hd"><span class="sec-title">Watchlist · Oportunidades</span><div class="live-badge"><div class="live-dot"></div>PRECIOS LIVE</div></div>
+  <div class="wl-grid" id="wl-grid"></div>
+  <div class="sec-hd" style="margin-top:.5rem"><span class="sec-title">Rebalanceo Sugerido</span><button class="btn-sm" onclick="renderRebal()">↻ Recalcular</button></div>
+  <div class="rebal-ai">
+    <div class="rebal-ai-label">⬡ Análisis IA · Portafolio completo</div>
+    <div class="rebal-ai-text">Portafolio con <strong style="color:var(--t)">sobreexposición a semiconductores (NVDA + SMH ≈ 38%)</strong>. Alta correlación con ciclo IA. Se recomienda diversificar hacia catch-up plays (GOOG) y reducir concentración NVDA si supera 20%. IWM en riesgo ante tasas altas. Cash en SGOV para dry powder. <strong style="color:var(--a)"> ⚡ NVDA Earnings May 20 — catalizador ±15%.</strong></div>
+  </div>
+  <div class="rebal-table">
+    <div class="rebal-hdr"><div>Ticker</div><div>Tesis</div><div>Precio Live</div><div>Rango Entrada</div><div>Acción</div><div>Convicción</div></div>
+    <div id="rebal-rows"></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-title" id="modal-title"></div>
+    <div id="modal-body"></div>
+    <div class="modal-btns" id="modal-btns"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────
+// CONSTANTS
+// ─────────────────────────────────────────────
+/*CRSV_BEGIN*/
+let TRM = 3781;
+async function fetchTRM(){
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:AbortSignal.timeout(6000)});
+    if(!r.ok) throw new Error('fail');
+    const d=await r.json();
+    if(d.rates && d.rates.COP){
+      TRM=Math.round(d.rates.COP);
+      document.getElementById('p-trm').textContent='$'+TRM.toLocaleString('es-CO');
+      return TRM;
+    }
+  }catch(e){}
+  return TRM;
+}
+const ARQ_CAPITAL = 13870.04;
+const TRII_ENTRY = new Date('2026-05-04');
+const ARQ_ENTRY  = new Date('2026-05-11');
+
+// ─────────────────────────────────────────────
+// DATA — Trii: entry in COP | ARQ: entry in USD
+// ─────────────────────────────────────────────
+let triiPos = [{"id":"nke","ticker":"NKECO","name":"Nike","entry":163000,"units":39,"buyMin":130000,"buyMax":155000,"stop":110000,"bear":120000,"base":180000,"bull":220000,"tesis":"Marca global. Oversold post-tariff. Rebote técnico posible.","strat":"DCA si baja 5%+. No tradear."},{"id":"brk","ticker":"BRKBCO","name":"Berkshire Hathaway","entry":1759000,"units":4,"buyMin":1600000,"buyMax":1900000,"stop":1400000,"bear":1600000,"base":2100000,"bull":2500000,"tesis":"Value core. Buffett cash record. Defensivo en volatilidad.","strat":"Mantener. Engrosar en caídas 8%+."},{"id":"meta","ticker":"META","name":"Meta Platforms","entry":2301700,"units":7,"buyMin":2100000,"buyMax":2400000,"stop":1900000,"bear":2000000,"base":2700000,"bull":3200000,"tesis":"Llama 4 + monetización Reels. P/E 26×, undervalued vs forward.","strat":"Mantener. Bull case muy fuerte."},{"id":"con","ticker":"CONCONCRT","name":"Conconcreto","entry":434,"units":2739,"buyMin":380,"buyMax":460,"stop":320,"bear":300,"base":550,"bull":700,"tesis":"Local value. Sector construcción Colombia.","strat":"Especulativo pequeño. Stop estricto.","manualPrice":414,"manualPriceDate":"15/5/2026"},{"id":"pei","ticker":"PEI","name":"PEI","entry":62280,"units":81,"buyMin":58000,"buyMax":68000,"stop":50000,"bear":52000,"base":75000,"bull":90000,"tesis":"Fondo infraestructura Colombia. Yield estable.","strat":"Income. Mantener para dividendos.","manualPrice":60900,"manualPriceDate":"15/5/2026"},{"id":"sura","ticker":"SURA","name":"Grupo Sura","entry":41500,"units":100,"buyMin":38000,"buyMax":45000,"stop":33000,"bear":35000,"base":55000,"bull":70000,"tesis":"Conglomerado financiero Colombia. Descuento vs NAV.","strat":"Largo plazo. Acumular en debilidades.","manualPrice":40760,"manualPriceDate":"15/5/2026"},{"id":"msftco","ticker":"MSFTCO","name":"Microsoft","entry":1545000,"units":7,"buyMin":1450000,"buyMax":1650000,"stop":1250000,"bear":1300000,"base":1800000,"bull":2100000,"tesis":"Azure + Copilot monetización. Enterprise AI líder.","strat":"Core tech. Engrosar en caídas 8%+."},{"id":"pfe","ticker":"PFECO","name":"Pfizer","entry":97400,"units":76,"buyMin":80000,"buyMax":95000,"stop":68000,"bear":70000,"base":110000,"bull":140000,"tesis":"Pharma value. Bajo P/E. Pipeline oncología.","strat":"Value play. Mantener."},{"id":"amzn","ticker":"AMZNCO","name":"Amazon","entry":1025420,"units":9,"buyMin":950000,"buyMax":1100000,"stop":820000,"bear":850000,"base":1250000,"bull":1600000,"tesis":"AWS + Ads acelerando. AI capex fuerte.","strat":"Core tech. No vender."}];
+
+let arqPos = [{"id":"meli","ticker":"MELI","name":"MercadoLibre","entry":1556.63,"units":0.565323808,"buyMin":1500,"buyMax":1700,"stop":1300,"bear":1400,"base":2200,"bull":2800,"tesis":"LatAm Amazon+Fintech. Hypergrowth. Compuesto perfecto.","strat":"Core position. Nunca vender <3 años."},{"id":"ibit","ticker":"IBIT","name":"Bitcoin ETF","entry":45.79925542994119,"units":19.213407242000002,"buyMin":34,"buyMax":40,"stop":28,"bear":30,"base":55,"bull":80,"tesis":"Bitcoin institucional. Hedge inflación + exposición BTC sin wallet.","strat":"Mantener 5-10% portafolio. No tradear."},{"id":"metau","ticker":"META","name":"Meta Platforms","entry":595,"units":1.663865546,"buyMin":560,"buyMax":620,"stop":490,"bear":500,"base":750,"bull":900,"tesis":"AI monetization + Llama. P/E razonable vs peers.","strat":"Core. Bull case muy fuerte."},{"id":"sgov","ticker":"SGOV","name":"T-Bill ETF","entry":100.49247800365822,"units":21.828705422,"buyMin":100,"buyMax":101,"stop":99,"bear":100,"base":101,"bull":102,"tesis":"Parking cash. Yield ~5.2%. Dry powder para oportunidades.","strat":"Liquidez táctica. Desplegar en correcciones."},{"id":"qqqm","ticker":"QQQM","name":"Nasdaq 100","entry":292.3824859349458,"units":4.515015157000001,"buyMin":280,"buyMax":310,"stop":245,"bear":260,"base":380,"bull":450,"tesis":"Diversificación tech top 100. Exposición AI/tech broad.","strat":"Core ETF. DCA mensual."},{"id":"voo","ticker":"VOO","name":"S&P 500","entry":677.7813509384754,"units":3.24587801,"buyMin":510,"buyMax":560,"stop":480,"bear":490,"base":600,"bull":660,"tesis":"Núcleo del portfolio. 500 empresas. S&P recovery post-tariff.","strat":"Engrosar en caída -5%+. No tradear."},{"id":"nvda","ticker":"NVDA","name":"Nvidia","entry":216.93916151074433,"units":5.07054601,"buyMin":200,"buyMax":250,"stop":170,"bear":180,"base":320,"bull":450,"tesis":"Dominancia GPUs AI. Data centers en expansión. Earnings May 20.","strat":"Mantener core. Proteger si >20% portafolio."},{"id":"smh","ticker":"SMH","name":"Semis ETF","entry":570.1811026484198,"units":1.543369282,"buyMin":520,"buyMax":580,"stop":460,"bear":480,"base":680,"bull":820,"tesis":"Exposición broad semiconductores. NVDA/TSMC/AMD/AVGO.","strat":"Mantener. No sobreponderar."}];
+
+let criptoPos = [{"id":"btc","coinId":"bitcoin","ticker":"BTC","name":"Bitcoin","entry":27569,"units":0.0726,"buyMin":72000,"buyMax":85000,"stop":60000,"bear":65000,"base":110000,"bull":180000,"tesis":"Store of value institucional. Halving 2024. ETF spot.","strat":"HODL. DCA en correcciones 20%+."},{"id":"eth","coinId":"ethereum","ticker":"ETH","name":"Ethereum","entry":1489,"units":0.3152,"buyMin":2200,"buyMax":2600,"stop":1800,"bear":2000,"base":4500,"bull":8000,"tesis":"Smart contract líder. ETF spot. Staking yield.","strat":"Mantener. Acumular $2,200-$2,500."},{"id":"bnb1778896712337","coinId":"binancecoin","ticker":"BNB","name":"Binance","entry":526.45,"units":0.0452,"buyMin":447.4825,"buyMax":500.1275,"stop":394.83750000000003,"bear":368.515,"base":789.6750000000001,"bull":1316.125,"tesis":"Nueva posición cripto.","strat":"Definir estrategia."}];
+
+let fondos = [{"id":"f1778896473169","name":"Accicuenta Moderado","tipo":"Variable","entidad":"TRII","entrada":5000000,"actual":4997670,"notas":""},{"id":"f1778896513586","name":"Accicuenta Mayor Riesgo","tipo":"Variable","entidad":"TRII","entrada":2637126.12,"actual":2608034,"notas":""},{"id":"f1778896548984","name":"500 Acciones US","tipo":"Variable","entidad":"TRII","entrada":481425.41,"actual":499676.25,"notas":""},{"id":"f1778896586416","name":"Acciones Dinamico","tipo":"Variable","entidad":"TRII","entrada":2694831.89,"actual":2552485.43,"notas":""},{"id":"f1778896609813","name":"Fondo 12M","tipo":"Renta Fija","entidad":"TRII","entrada":20000000,"actual":20038963,"notas":""},{"id":"f1778898320967","name":"Fiducuenta","tipo":"Renta Fija","entidad":"Bancolombia","entrada":40000000,"actual":40080123,"notas":""}];
+
+const WATCHLIST = [
+  { rank:1,ticker:'GOOG', badge:'ALTA', name:'Alphabet / Google',  desc:'Underperforming vs META/MSFT. P/E ~20× (más barato que peers). Gemini + Cloud acelerando. Venta de AIQ financia entrada.', zoneMin:155,zoneMax:175,target12m:230,bull:260,score:89,timing:'Mayo 2026 · libera capital de AIQ' },
+  { rank:2,ticker:'AVGO', badge:'ALTA', name:'Broadcom Inc',       desc:'Custom ASICs para Google/Meta/Apple. Revenue AI +44% YoY. Margen operativo 40%+. Diversifica semis fuera de NVDA.',        zoneMin:210,zoneMax:250,target12m:320,bull:400,score:85,timing:'Mayo–Junio 2026' },
+  { rank:3,ticker:'MSFT', badge:'MEDIA',name:'Microsoft Corp',     desc:'Azure + Copilot monetización acelerando. P/E 32×. Exposición AI enterprise conservadora.',                                  zoneMin:390,zoneMax:420,target12m:480,bull:530,score:72,timing:'Q2 2026' },
+  { rank:4,ticker:'META', badge:'MEDIA',name:'Meta Platforms',     desc:'Llama 4 + Reels monetización. P/E 26×. Ya en portafolio, considerar engrosar en caída.',                                    zoneMin:560,zoneMax:620,target12m:700,bull:800,score:68,timing:'Q3 2026' },
+];
+
+const REBAL = [
+  { ticker:'GOOG', thesis:'Catch-up vs peers. Financiar con venta parcial AIQ.',           action:'BUY',   conv:'Alta', zoneMin:155, zoneMax:175 },
+  { ticker:'AVGO', thesis:'ASICs custom diversifica riesgo semis fuera de NVDA.',          action:'BUY',   conv:'Alta', zoneMin:210, zoneMax:250 },
+  { ticker:'NVDA', thesis:'Si supera 20% portafolio, proteger ganancias. Earnings May 20.',action:'HOLD',  conv:'Media',zoneMin:200, zoneMax:280 },
+  { ticker:'AIQ',  thesis:'Holdings solapados con QQQM/NVDA. Capital a GOOG.',            action:'REDUCE',conv:'Media',zoneMin:60,  zoneMax:68  },
+  { ticker:'IWM',  thesis:'Small caps presionadas por tasas altas. Underweight.',          action:'HOLD',  conv:'Baja', zoneMin:195, zoneMax:215 },
+  { ticker:'SGOV', thesis:'Dry powder. Yield ~5.2% mientras espera corrección.',           action:'BUY',   conv:'Alta', zoneMin:100, zoneMax:101 },
+  { ticker:'VOO',  thesis:'Core irreemplazable. Compound largo plazo. No tocar.',          action:'HOLD',  conv:'Alta', zoneMin:520, zoneMax:580 },
+];
+
+const TICKER_MAP = {
+  'NKECO':'NKE','BRKBCO':'BRK.B','META':'META','CONCONCRT':null,'PEI':null,'SURA':null,
+  'MSFTCO':'MSFT','PFECO':'PFE','AMZNCO':'AMZN','MELI':'MELI','IBIT':'IBIT',
+  'SGOV':'SGOV','QQQM':'QQQM','VOO':'VOO','AIQ':'AIQ','NVDA':'NVDA','SMH':'SMH',
+  'MSFT':'MSFT','GOOG':'GOOG','AVGO':'AVGO','IWM':'IWM',
+};
+
+let liveP = {};
+let crypP = {};
+let cashPools = {"trii":10000000,"arq":6043.360000000001};
+let sortOrder = {"trii":"default","arq":"default","cripto":"default"};
+let monthlyCuts = [{"month":"Dic 2025","cop":0,"usd":0},{"month":"Ene 2026","cop":0,"usd":0},{"month":"Feb 2026","cop":0,"usd":0},{"month":"Mar 2026","cop":0,"usd":0},{"month":"Abr 2026","cop":0,"usd":0},{"month":"May 2026","cop":235019157.67069277,"usd":62158}];
+/*CRSV_END*/
+
+let FINNHUB_KEY = localStorage.getItem('fh_key') || '';
+const chartInst = {};    // Chart.js instances keyed by canvas id
+
+// ─────────────────────────────────────────────
+// API KEY
+// ─────────────────────────────────────────────
+function saveApiKey(){
+  const k = document.getElementById('api-key-input').value.trim();
+  if(!k){ toast('Pega una API key válida','r'); return; }
+  FINNHUB_KEY = k;
+  localStorage.setItem('fh_key', k);
+  document.getElementById('api-banner').style.display = 'none';
+  document.getElementById('p-api').textContent = 'Finnhub ✓';
+  document.getElementById('p-api').style.color = 'var(--g)';
+  toast('API Key guardada ✓ — actualizando precios…','g');
+  doRefresh();
+}
+
+// ─────────────────────────────────────────────
+// MARKET STATUS
+// ─────────────────────────────────────────────
+function mktOpen(){
+  const ny = new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
+  const d=ny.getDay(), h=ny.getHours()*60+ny.getMinutes();
+  return d>0&&d<6&&h>=570&&h<960;
+}
+function updateClock(){
+  const ny = new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
+  const hh=String(ny.getHours()).padStart(2,'0'), mm=String(ny.getMinutes()).padStart(2,'0');
+  document.getElementById('p-time').textContent = `NYC ${hh}:${mm}`;
+  const mkt = document.getElementById('p-mkt');
+  mkt.textContent = mktOpen() ? '● OPEN' : '● CLOSED';
+  mkt.style.color = mktOpen() ? 'var(--g)' : 'var(--t3)';
+}
+
+// ─────────────────────────────────────────────
+// FETCH
+// ─────────────────────────────────────────────
+async function fetchPrices(tickers){
+  const out = {};
+  if(!FINNHUB_KEY) return out;
+  for(const t of [...new Set(tickers)]){
+    const mapped = (t in TICKER_MAP) ? TICKER_MAP[t] : t;
+    if(!mapped) continue;
+    try{
+      const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${mapped}&token=${FINNHUB_KEY}`,{signal:AbortSignal.timeout(8000)});
+      if(!r.ok) continue;
+      const d = await r.json();
+      if(d && d.c && d.c > 0) out[t] = { price:d.c, prev:d.pc||d.c, change:d.dp||0 };
+    } catch(e){}
+    await new Promise(r=>setTimeout(r,110));
+  }
+  return out;
+}
+
+async function fetchCrypto(){
+  try{
+    const ids = [...new Set(criptoPos.map(p=>p.coinId))].join(',');
+    const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true&include_market_cap=true`,{signal:AbortSignal.timeout(10000)});
+    if(!r.ok) return {};
+    return await r.json();
+  }catch(e){ return {}; }
+}
+
+// ─────────────────────────────────────────────
+// REFRESH
+// ─────────────────────────────────────────────
+async function doRefresh(){
+  const spin = document.getElementById('spin');
+  spin.classList.add('on');
+  fetchTRM();
+  if(!FINNHUB_KEY){ toast('⚠️ Agrega tu API key de Finnhub','a'); }
+  else { toast('Actualizando precios…','b'); }
+
+  const tickers = [...triiPos,...arqPos,...WATCHLIST,...REBAL].map(p=>p.ticker||p.ticker).filter(Boolean);
+  const [prices, crypto] = await Promise.all([fetchPrices(tickers), fetchCrypto()]);
+  // Merge live prices but NEVER overwrite manual prices
+  Object.entries(prices).forEach(([ticker, data]) => {
+    const hasManual = [...triiPos,...arqPos].find(p=>p.ticker===ticker&&p.manualPrice);
+    if(!hasManual) liveP[ticker] = data;
+  });
+  crypP = crypto;
+
+  if(crypto.bitcoin) document.getElementById('p-btc').textContent = '$'+Math.round(crypto.bitcoin.usd).toLocaleString('en-US');
+  document.getElementById('p-api').textContent = Object.keys(prices).length > 0 ? 'Finnhub ✓' : (FINNHUB_KEY?'Error':'Sin key');
+  document.getElementById('p-api').style.color = Object.keys(prices).length > 0 ? 'var(--g)' : 'var(--t3)';
+
+  renderAll();
+  spin.classList.remove('on');
+  toast('Actualizado ✓ — '+Object.keys(prices).length+' activos live','g');
+}
+
+// ─────────────────────────────────────────────
+// AUTO ACTION ENGINE
+// ─────────────────────────────────────────────
+function getAction(pos, price){
+  if(price <= pos.stop) return 'sell';
+  if(price <= pos.buyMin * 0.92) return 'core';
+  if(price >= pos.buyMin && price <= pos.buyMax) return 'buy';
+  if(price < pos.buyMin) return 'buy';
+  if(price > pos.bull * 0.85) return 'reduce';
+  return 'hold';
+}
+function actionLabel(a){ return {core:'✅ NÚCLEO — ENGROSAR',buy:'🔵 COMPRAR / DCA',hold:'⚪ MANTENER',reduce:'🟡 REDUCIR',sell:'🔴 VENDER — STOP'}[a]||'⚪ MANTENER'; }
+function actionRationale(pos, price, a){
+  const pct = pos.buyMin>0 ? ((price-pos.buyMin)/pos.buyMin*100).toFixed(1) : 0;
+  if(a==='sell')   return `⚠️ Precio ≤ Stop Loss $${pos.stop}. Tesis invalidada.`;
+  if(a==='core')   return `💎 Precio ${pct}% bajo zona ideal. Oportunidad excepcional.`;
+  if(a==='buy')    return `📥 En zona de entrada. Momento de DCA.`;
+  if(a==='reduce') return `📤 Precio >85% del target bull. Considerar tomar ganancias.`;
+  return `📊 Fuera de zona de acción — mantener posición.`;
+}
+
+// ─────────────────────────────────────────────
+// RENDER TRII
+// ─────────────────────────────────────────────
+function renderTrii(){
+  let totalCOP=0, capCOP=0;
+  const dias = Math.floor((new Date()-TRII_ENTRY)/(864e5));
+
+  const html = sortedPositions(triiPos,'trii').map((pos,idx)=>{
+    const lp = liveP[pos.ticker];
+    // Priority: 1) Finnhub live price  2) manualPrice saved on pos  3) pos.entry
+    const hasLive   = !!lp && !lp.manual;
+    const hasManual = !!pos.manualPrice;
+    // Restore manual price into liveP if it exists but liveP was cleared (e.g. page reload / re-render)
+    if(hasManual && !lp){
+      liveP[pos.ticker] = {price:pos.manualPrice, prev:pos.entry, change:((pos.manualPrice-pos.entry)/pos.entry*100), manual:true};
+    }
+    const lpNow = liveP[pos.ticker]; // re-read after potential restore
+
+    const entryCOP     = pos.entry;
+    const livePriceCOP = lpNow ? lpNow.price * (hasLive ? TRM : 1) : pos.entry;
+    // For manual prices, pos.manualPrice is already in COP (Trii), no TRM multiply needed
+    const effectiveCOP = lpNow
+      ? (lpNow.manual ? lpNow.price : lpNow.price * TRM)
+      : pos.entry;
+    const liveUSD      = lpNow && !lpNow.manual ? lpNow.price : (effectiveCOP / TRM);
+    const dayChg       = lpNow ? lpNow.change : 0;
+
+    const curVal  = effectiveCOP * pos.units;
+    const capVal  = entryCOP * pos.units;
+    const pnl     = curVal - capVal;
+    const pnlPct  = capVal>0 ? pnl/capVal*100 : 0;
+    totalCOP += curVal;
+    capCOP   += capVal;
+
+    const sign = pnl>=0;
+    const cls  = sign ? 'pos' : 'neg';
+    const chSign = dayChg>=0?'+':'';
+    const action = getAction({...pos,buyMin:pos.buyMin,buyMax:pos.buyMax,stop:pos.stop,bull:pos.bull}, effectiveCOP);
+    const borderCol = action==='sell'?'rgba(240,62,78,.4)':action==='buy'||action==='core'?'rgba(0,230,118,.25)':'';
+
+    let statusText, statusColor;
+    if(hasLive){
+      statusText  = `${chSign}${dayChg.toFixed(2)}% · ${mktOpen()?'● OPEN':'● CLOSED'}`;
+      statusColor = dayChg>=0?'var(--g)':'var(--r)';
+    } else if(hasManual || (lpNow&&lpNow.manual)){
+      statusText  = `✏️ MANUAL · $${Math.round(effectiveCOP).toLocaleString('es-CO')} COP · ${pos.manualPriceDate||'hoy'}`;
+      statusColor = 'var(--a)';
+    } else {
+      statusText  = `Sin precio · usando entrada · ${mktOpen()?'● OPEN':'● CLOSED'}`;
+      statusColor = 'var(--t3)';
+    }
+
+    const priceDisp = hasLive
+      ? `$${liveUSD.toFixed(2)} USD ≈ $${Math.round(effectiveCOP).toLocaleString('es-CO')} COP`
+      : `$${Math.round(effectiveCOP).toLocaleString('es-CO')} COP${hasManual?' · ✏️ MANUAL':''}`;
+
+    // Always show manual button for BVC/COP tickers (they don't have Finnhub live prices)
+    const isBVC = TICKER_MAP[pos.ticker] === null || TICKER_MAP[pos.ticker] === undefined;
+    const manualBtn = (isBVC || !hasLive)
+      ? `<button class="ac-manual-btn" onclick="openManualPrice('trii',${idx})">${hasManual?'✏️ Editar precio manual':'✏️ Ingresar precio manual'}</button>`
+      : '';
+
+    return buildAssetCard({
+      idx, port:'trii', pos, action, borderCol, statusText, statusColor, priceDisp, manualBtn,
+      curVal:`$${Math.round(curVal).toLocaleString('es-CO')} COP`,
+      totalAlt:`≈ $${(curVal/TRM).toFixed(2)} USD`,
+      capDisp:`$${Math.round(entryCOP).toLocaleString('es-CO')} COP`,
+      capAlt:`≈ $${(entryCOP/TRM).toFixed(2)} USD/u`,
+      pnlMain:`${sign?'+':''}$${Math.abs(Math.round(pnl)).toLocaleString('es-CO')}`,
+      pnlAlt:`${sign?'+':''}$${Math.abs(pnl/TRM).toFixed(2)} USD`,
+      pnlPct, pnlClass:cls, priceUnit:'COP',
+      buyDisp:`$${Math.round(pos.buyMin).toLocaleString('es-CO')}–$${Math.round(pos.buyMax).toLocaleString('es-CO')}`,
+      buyAlt:`≈ $${(pos.buyMin/TRM).toFixed(0)}–$${(pos.buyMax/TRM).toFixed(0)} USD`,
+      stopDisp:`$${Math.round(pos.stop).toLocaleString('es-CO')}`,
+      stopAlt:`≈ $${(pos.stop/TRM).toFixed(0)} USD`,
+      bearDisp:`$${Math.round(pos.bear).toLocaleString('es-CO')}`,
+      baseDisp:`$${Math.round(pos.base).toLocaleString('es-CO')}`,
+      bullDisp:`$${Math.round(pos.bull).toLocaleString('es-CO')}`,
+    });
+  }).join('');
+
+  document.getElementById('trii-cards').innerHTML = html;
+  document.getElementById('cnt-trii').textContent = triiPos.length;
+
+  const pnl=totalCOP-capCOP, pnlPct=capCOP>0?pnl/capCOP*100:0, pos2=pnl>=0;
+  const c=pos2?'var(--g)':'var(--r)', bg=pos2?'var(--gd)':'var(--rd)', s=pos2?'+':'';
+  const totalWithCash = totalCOP + cashPools.trii;
+  set('h-trii-total','$'+Math.round(totalWithCash).toLocaleString('es-CO')+' COP');
+  set('h-trii-sub','COP · Invertido + Cash · ≈ $'+(totalWithCash/TRM).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')+' USD');
+  setStyle('h-trii-pnl',s+'$'+Math.abs(Math.round(pnl)).toLocaleString('es-CO'),{color:c});
+  setBadge('h-trii-badge',s+pnlPct.toFixed(2)+'%',c,bg);
+  set('h-trii-pnl-usd',s+'$'+Math.abs(pnl/TRM).toFixed(2)+' USD');
+  set('h-trii-cap','$'+Math.round(capCOP).toLocaleString('es-CO'));
+  set('h-trii-cap-usd','≈ $'+(capCOP/TRM).toFixed(2)+' USD');
+  set('h-trii-act','$'+Math.round(totalCOP).toLocaleString('es-CO'));
+  set('h-trii-dias',String(dias));
+  set('h-trii-cash','$'+Math.round(cashPools.trii).toLocaleString('es-CO'));
+  set('cp-trii-val','$'+Math.round(cashPools.trii).toLocaleString('es-CO')+' COP');
+  set('cp-trii-usd','≈ $'+(cashPools.trii/TRM).toFixed(2)+' USD');
+
+  // Update topbar total
+  const arqTotal = arqPos.reduce((s,p)=>{const lp=liveP[p.ticker]; return s+(lp?lp.price:p.entry)*p.units;},0);
+  set('p-total','$'+Math.round(totalCOP/TRM+arqTotal).toLocaleString('en-US'));
+}
+
+// ─────────────────────────────────────────────
+// RENDER ARQ
+// ─────────────────────────────────────────────
+function renderArq(){
+  let totalUSD=0;
+  const capUSD = arqPos.reduce((s,p)=>s+p.entry*p.units, 0); // dynamic capital from positions
+
+  const html = sortedPositions(arqPos,'arq').map((pos,idx)=>{
+    const lp = liveP[pos.ticker];
+    const price  = lp ? lp.price : pos.entry;
+    const dayChg = lp ? lp.change : 0;
+
+    const curVal = price * pos.units;
+    const capVal = pos.entry * pos.units;
+    const pnl    = curVal - capVal;
+    const pnlPct = capVal>0 ? pnl/capVal*100 : 0;
+    totalUSD += curVal;
+
+    const sign = pnl>=0, cls=sign?'pos':'neg';
+    const chSign = dayChg>=0?'+':'';
+    const action = getAction(pos, price);
+    const borderCol = action==='sell'?'rgba(240,62,78,.4)':action==='buy'||action==='core'?'rgba(0,230,118,.25)':'';
+    const statusText = lp
+      ? `${chSign}${dayChg.toFixed(2)}% · ${mktOpen()?'● OPEN':'● CLOSED'}${lp.manual?' · ✏️ MANUAL':''}`
+      : `Sin precio live · usando entrada · ${mktOpen()?'● OPEN':'● CLOSED'}`;
+    const statusColor = lp ? (dayChg>=0?'var(--g)':'var(--r)') : 'var(--a)';
+    const priceDisp = `$${price.toFixed(2)} USD · ≈ $${Math.round(price*TRM).toLocaleString('es-CO')} COP`;
+    const manualBtn = !lp ? `<button class="ac-manual-btn" onclick="openManualPrice('arq',${idx})">✏️ Actualizar precio manual</button>` : '';
+    const s=sign?'+':'';
+
+    return buildAssetCard({
+      idx, port:'arq', pos, action, borderCol, statusText, statusColor, priceDisp, manualBtn,
+      curVal:`$${curVal.toFixed(2)} USD`,
+      totalAlt:`≈ $${Math.round(curVal*TRM).toLocaleString('es-CO')} COP`,
+      capDisp:`$${pos.entry.toFixed(2)} USD`,
+      capAlt:`≈ $${Math.round(pos.entry*TRM).toLocaleString('es-CO')} COP/u`,
+      pnlMain:`${s}$${Math.abs(pnl).toFixed(2)}`,
+      pnlAlt:`${s}$${Math.abs(Math.round(pnl*TRM)).toLocaleString('es-CO')} COP`,
+      pnlPct, pnlClass:cls, priceUnit:'USD',
+      buyDisp:`$${pos.buyMin}–$${pos.buyMax}`,
+      buyAlt:`≈ $${Math.round(pos.buyMin*TRM).toLocaleString('es-CO')}–$${Math.round(pos.buyMax*TRM).toLocaleString('es-CO')} COP`,
+      stopDisp:`$${pos.stop}`,
+      stopAlt:`≈ $${Math.round(pos.stop*TRM).toLocaleString('es-CO')} COP`,
+      bearDisp:`$${pos.bear}`, baseDisp:`$${pos.base}`, bullDisp:`$${pos.bull}`,
+    });
+  }).join('');
+
+  document.getElementById('arq-cards').innerHTML = html;
+  document.getElementById('cnt-arq').textContent = arqPos.length;
+
+  // Total = positions + cash
+  const totalArqWithCash = totalUSD + cashPools.arq;
+  const pnl = totalUSD - capUSD; // P&L on invested positions only
+  const pnlPct = capUSD>0?pnl/capUSD*100:0, pos2=pnl>=0;
+  const c=pos2?'var(--g)':'var(--r)', bg=pos2?'var(--gd)':'var(--rd)', s=pos2?'+':'';
+
+  set('h-arq-total','$'+totalArqWithCash.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')+' USD');
+  set('h-arq-sub','USD · Invertido + Cash · ≈ $'+Math.round(totalArqWithCash*TRM).toLocaleString('es-CO')+' COP');
+  setStyle('h-arq-pnl',s+'$'+Math.abs(pnl).toFixed(2)+' USD',{color:c});
+  setBadge('h-arq-badge',s+pnlPct.toFixed(2)+'%',c,bg);
+  set('h-arq-pnl-cop',s+'$'+Math.abs(Math.round(pnl*TRM)).toLocaleString('es-CO')+' COP');
+  const investedUSD = arqPos.reduce((s2,p)=>s2+p.entry*p.units,0);
+  set('h-arq-cap','$'+investedUSD.toFixed(2));
+  set('h-arq-act','$'+totalUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','));
+  set('h-arq-cash','$'+cashPools.arq.toFixed(2));
+  set('cp-arq-val','$'+cashPools.arq.toFixed(2)+' USD');
+  set('cp-arq-cop','≈ $'+Math.round(cashPools.arq*TRM).toLocaleString('es-CO')+' COP');
+  set('p-arq-pill','$'+totalArqWithCash.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,','));
+}
+
+// ─────────────────────────────────────────────
+// RENDER CRIPTO
+// ─────────────────────────────────────────────
+function renderCripto(){
+  let totalUSD=0, capUSD=0;
+
+  const html = sortedPositions(criptoPos,'cripto').map((pos,idx)=>{
+    const cd = crypP[pos.coinId];
+    const price  = cd ? cd.usd : pos.entry;
+    const dayChg = cd ? (cd.usd_24h_change||0) : 0;
+    const mcap   = cd ? cd.usd_market_cap : 0;
+    const mcStr  = mcap>1e12?'$'+(mcap/1e12).toFixed(2)+'T':mcap>1e9?'$'+(mcap/1e9).toFixed(1)+'B':'—';
+
+    const curVal = price * pos.units;
+    const capVal = pos.entry * pos.units;
+    const pnl    = curVal - capVal;
+    const pnlPct = capVal>0 ? pnl/capVal*100 : 0;
+    totalUSD += curVal; capUSD += capVal;
+
+    const sign=pnl>=0, cls=sign?'pos':'neg', s=sign?'+':'';
+    const chSign=dayChg>=0?'+':'';
+    const action = getAction(pos, price);
+    const borderCol = action==='sell'?'rgba(240,62,78,.4)':action==='buy'||action==='core'?'rgba(0,230,118,.25)':'';
+    const statusText = cd ? `${chSign}${dayChg.toFixed(2)}% 24h · CoinGecko LIVE` : 'Sin precio live';
+    const statusColor = cd ? (dayChg>=0?'var(--g)':'var(--r)') : 'var(--a)';
+    const pStr = price>1000 ? '$'+price.toLocaleString('en-US',{maximumFractionDigits:0}) : '$'+price.toFixed(2);
+    const priceDisp = `${pStr} USD · MktCap ${mcStr}`;
+
+    return buildAssetCard({
+      idx, port:'cripto', pos, action, borderCol, statusText, statusColor, priceDisp, manualBtn:'',
+      curVal:`$${curVal.toFixed(2)} USD`,
+      totalAlt:`≈ $${Math.round(curVal*TRM).toLocaleString('es-CO')} COP`,
+      capDisp:`$${pos.entry.toLocaleString('en-US',{maximumFractionDigits:0})} USD`,
+      capAlt:`${pos.units} ${pos.ticker}`,
+      pnlMain:`${s}$${Math.abs(pnl).toFixed(2)}`,
+      pnlAlt:`${s}$${Math.abs(Math.round(pnl*TRM)).toLocaleString('es-CO')} COP`,
+      pnlPct, pnlClass:cls, priceUnit:'USD',
+      buyDisp:`$${pos.buyMin.toLocaleString('en-US',{maximumFractionDigits:0})}–$${pos.buyMax.toLocaleString('en-US',{maximumFractionDigits:0})}`,
+      buyAlt:`≈ $${Math.round(pos.buyMin*TRM).toLocaleString('es-CO')} COP`,
+      stopDisp:`$${pos.stop.toLocaleString('en-US',{maximumFractionDigits:0})}`,
+      stopAlt:`≈ $${Math.round(pos.stop*TRM).toLocaleString('es-CO')} COP`,
+      bearDisp:`$${pos.bear.toLocaleString('en-US',{maximumFractionDigits:0})}`,
+      baseDisp:`$${pos.base.toLocaleString('en-US',{maximumFractionDigits:0})}`,
+      bullDisp:`$${pos.bull.toLocaleString('en-US',{maximumFractionDigits:0})}`,
+    });
+  }).join('');
+
+  document.getElementById('cripto-cards').innerHTML = html;
+
+  const pnl=totalUSD-capUSD, pnlPct=capUSD>0?pnl/capUSD*100:0, pos2=pnl>=0;
+  const c=pos2?'var(--g)':'var(--r)', bg=pos2?'var(--gd)':'var(--rd)', s=pos2?'+':'';
+  set('h-cryp-total','$'+totalUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')+' USD');
+  set('h-cryp-sub','USD · Valor actual · ≈ $'+Math.round(totalUSD*TRM).toLocaleString('es-CO')+' COP');
+  setStyle('h-cryp-pnl',s+'$'+Math.abs(pnl).toFixed(2)+' USD',{color:c});
+  setBadge('h-cryp-badge',s+pnlPct.toFixed(2)+'%',c,bg);
+  set('h-cryp-cop',s+'$'+Math.abs(Math.round(pnl*TRM)).toLocaleString('es-CO')+' COP');
+}
+
+// ─────────────────────────────────────────────
+// RENDER FONDOS
+// ─────────────────────────────────────────────
+function renderFondos(){
+  const totalCOP=fondos.reduce((a,f)=>a+f.actual,0);
+  const capCOP  =fondos.reduce((a,f)=>a+f.entrada,0);
+  const pnl=totalCOP-capCOP, pnlPct=capCOP>0?pnl/capCOP*100:0, pos2=pnl>=0;
+  const c=pos2?'var(--g)':'var(--r)', bg=pos2?'var(--gd)':'var(--rd)', s=pos2?'+':'';
+
+  set('h-fond-total','$'+Math.round(totalCOP).toLocaleString('es-CO')+' COP');
+  set('h-fond-sub','COP · Valor actual · ≈ $'+(totalCOP/TRM).toFixed(2)+' USD');
+  setStyle('h-fond-pnl',s+'$'+Math.abs(Math.round(pnl)).toLocaleString('es-CO'),{color:c});
+  setBadge('h-fond-badge',s+pnlPct.toFixed(2)+'%',c,bg);
+  set('h-fond-usd',s+'$'+Math.abs(pnl/TRM).toFixed(2)+' USD');
+  set('cnt-fondos',String(fondos.length));
+
+  const typeColor={'Renta Fija':'var(--b)','Variable':'var(--g)','Real Estate':'var(--p)','Monetario':'var(--c)','Pensión Vol.':'var(--a)','Mixto':'var(--t2)'};
+
+  document.getElementById('fondos-cards').innerHTML = fondos.map((f,idx)=>{
+    const fpnl=f.actual-f.entrada, fpct=f.entrada>0?fpnl/f.entrada*100:0, fp=fpnl>=0;
+    const fc=fp?'var(--g)':'var(--r)', fs=fp?'+':'';
+    const tc=typeColor[f.tipo]||'var(--t2)';
+    return `<div class="fondo-card">
+  <div class="fc-top">
+    <div><div class="fc-name">${f.name}</div><div class="fc-sub">${f.entidad} · ${f.notas}</div></div>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <span class="fc-badge" style="background:${tc}18;color:${tc};border:1px solid ${tc}40">${f.tipo}</span>
+      <button class="btn-liquidar" onclick="liquidarFondo(${idx})">🗑 Liquidar</button>
+    </div>
+  </div>
+  <div class="fc-metrics">
+    <div class="fc-metric"><div class="fc-ml">Capital Entrada</div><div class="fc-mv">$${f.entrada.toLocaleString('es-CO')}</div><div class="fc-mv-sub">≈ $${(f.entrada/TRM).toFixed(2)} USD</div></div>
+    <div class="fc-metric"><div class="fc-ml">Valor Actual</div><div class="fc-mv" style="color:var(--g)">$${f.actual.toLocaleString('es-CO')}</div><div class="fc-mv-sub">≈ $${(f.actual/TRM).toFixed(2)} USD</div></div>
+    <div class="fc-metric"><div class="fc-ml">P&amp;L COP</div><div class="fc-mv" style="color:${fc}">${fs}$${Math.abs(Math.round(fpnl)).toLocaleString('es-CO')}</div><div class="fc-mv-sub">${fs}$${Math.abs(fpnl/TRM).toFixed(2)} USD</div></div>
+    <div class="fc-metric"><div class="fc-ml">P&amp;L %</div><div class="fc-mv" style="color:${fc}">${fs}${fpct.toFixed(2)}%</div></div>
+  </div>
+  <div class="fc-edit">
+    <div><label>Capital Entrada COP</label><input id="fe-ent-${idx}" value="${f.entrada}" type="number"></div>
+    <div><label>Valor Actual COP</label><input id="fe-act-${idx}" value="${f.actual}" type="number"></div>
+    <div><label>Nombre</label><input id="fe-nom-${idx}" value="${f.name}" style="width:180px"></div>
+    <div><label>Notas</label><input id="fe-not-${idx}" value="${f.notas}" style="width:180px"></div>
+    <button class="btn-save-fondo" onclick="saveFondo(${idx})">💾 Guardar</button>
+  </div>
+</div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+// RENDER RESUMEN
+// ─────────────────────────────────────────────
+function renderResumen(){
+  // ── All values unified in COP ──────────────────────────────
+  // Trii: positions in COP + cash in COP
+  const triiPosCOP = triiPos.reduce((s,p)=>{ const lp=liveP[p.ticker]; const price=lp?(lp.manual?lp.price:lp.price*TRM):p.entry; return s+price*p.units; },0);
+  const triiCapCOP = triiPos.reduce((s,p)=>s+p.entry*p.units, 0);
+  const triiCashCOP= cashPools.trii||0;
+  const triiTotCOP = triiPosCOP + triiCashCOP;
+
+  // ARQ: positions in USD → convert to COP
+  const arqPosUSD  = arqPos.reduce((s,p)=>{ const lp=liveP[p.ticker]; return s+(lp?lp.price:p.entry)*p.units; },0);
+  const arqCapUSD  = arqPos.reduce((s,p)=>s+p.entry*p.units, 0); // dynamic, not fixed
+  const arqCashUSD = cashPools.arq||0;
+  const arqTotCOP  = (arqPosUSD + arqCashUSD) * TRM;
+  const arqCapCOP  = arqCapUSD * TRM;
+
+  // Cripto: in USD → COP
+  const crypPosUSD = criptoPos.reduce((s,p)=>{ const cd=crypP[p.coinId]; return s+(cd?cd.usd:p.entry)*p.units; },0);
+  const crypCapUSD = criptoPos.reduce((s,p)=>s+p.entry*p.units, 0);
+  const crypTotCOP = crypPosUSD * TRM;
+  const crypCapCOP = crypCapUSD * TRM;
+
+  // Fondos: already in COP
+  const fondTotCOP = fondos.reduce((s,f)=>s+f.actual,  0);
+  const fondCapCOP = fondos.reduce((s,f)=>s+f.entrada, 0);
+
+  // ── Grand totals in COP ──────────────────────────────────────
+  const totalCOP  = triiTotCOP + arqTotCOP + crypTotCOP + fondTotCOP;
+  const capCOP    = triiCapCOP + arqCapCOP  + crypCapCOP + fondCapCOP;
+  const pnlCOP    = totalCOP - capCOP;
+  const pnlPct    = capCOP>0 ? pnlCOP/capCOP*100 : 0;
+  const pos2      = pnlCOP >= 0;
+  const totalUSD  = totalCOP / TRM;
+  const capUSD    = capCOP  / TRM;
+  const pnlUSD    = pnlCOP  / TRM;
+
+  const c=pos2?'var(--g)':'var(--r)', bg=pos2?'var(--gd)':'var(--rd)', s=pos2?'+':'';
+  const now = new Date();
+
+  set('nw-total-cop','$'+Math.round(totalCOP).toLocaleString('es-CO')+' COP');
+  el('nw-total-cop').style.color = c;
+  set('nw-total-usd','≈ $'+totalUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')+' USD');
+  set('nw-meta','TRM: $'+TRM.toLocaleString()+' · Actualizado: '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0'));
+  setStyle('nw-pnl-cop',s+'$'+Math.abs(Math.round(pnlCOP)).toLocaleString('es-CO'),{color:c});
+  setBadge('nw-badge-cop',s+pnlPct.toFixed(2)+'%',c,bg);
+  setStyle('nw-pnl-usd',s+'$'+Math.abs(pnlUSD).toFixed(2),{color:c});
+  setBadge('nw-badge-usd',s+pnlPct.toFixed(2)+'%',c,bg);
+  set('nw-cap-cop','$'+Math.round(capCOP).toLocaleString('es-CO')+' COP');
+  set('nw-cap-usd','≈ $'+capUSD.toFixed(2)+' USD');
+
+  // Port cards — all values in COP for display consistency
+  const portData = [
+    { label:'Trii COP', color:'var(--a)',
+      val:'$'+Math.round(triiTotCOP).toLocaleString('es-CO'),
+      sub:'≈ $'+(triiTotCOP/TRM).toFixed(0)+' USD',
+      pnl: triiPosCOP - triiCapCOP,
+      cap: triiCapCOP },
+    { label:'ARQ USD',  color:'var(--b)',
+      val:'$'+Math.round(arqTotCOP).toLocaleString('es-CO'),
+      sub:'≈ $'+(arqTotCOP/TRM).toFixed(0)+' USD',
+      pnl: arqTotCOP - arqCapCOP,
+      cap: arqCapCOP },
+    { label:'Cripto',   color:'var(--p)',
+      val:'$'+Math.round(crypTotCOP).toLocaleString('es-CO'),
+      sub:'≈ $'+(crypTotCOP/TRM).toFixed(0)+' USD',
+      pnl: crypTotCOP - crypCapCOP,
+      cap: crypCapCOP },
+    { label:'Fondos',   color:'var(--g)',
+      val:'$'+Math.round(fondTotCOP).toLocaleString('es-CO'),
+      sub:'≈ $'+(fondTotCOP/TRM).toFixed(0)+' USD',
+      pnl: fondTotCOP - fondCapCOP,
+      cap: fondCapCOP },
+  ];
+  el('nw-port-cards').innerHTML = portData.map(pc=>{
+    const pp=pc.pnl>=0, ps=pp?'+':'', pc2=pp?'var(--g)':'var(--r)';
+    const pct=pc.cap>0?(pc.pnl/pc.cap*100):0;
+    return `<div class="port-card">
+  <div class="port-card-hd"><div class="port-dot" style="background:${pc.color}"></div><span class="port-card-label">${pc.label}</span></div>
+  <div class="port-card-val">${pc.val}</div>
+  <div class="port-card-sub">${pc.sub}</div>
+  <div class="port-card-pnl" style="color:${pc2}">${ps}$${Math.abs(Math.round(pc.pnl)).toLocaleString('es-CO')} <span style="font-size:.6rem;opacity:.8">(${ps}${pct.toFixed(2)}%)</span></div>
+</div>`;
+  }).join('');
+
+  // Allocation bars
+  const sectors=[
+    {name:'AI / ETF Temático',pct:22,color:'var(--b)'},
+    {name:'Semiconductores',  pct:18,color:'var(--p)'},
+    {name:'S&P 500 Core',     pct:16,color:'var(--g)'},
+    {name:'Nasdaq 100',       pct:14,color:'var(--c)'},
+    {name:'Bitcoin / IBIT',   pct:8, color:'var(--a)'},
+    {name:'LatAm / MELI',     pct:7, color:'var(--b)'},
+    {name:'Small Caps',       pct:6, color:'var(--r)'},
+    {name:'Cash / SGOV',      pct:5, color:'var(--t3)'},
+    {name:'Fondos COP',       pct:4, color:'var(--p)'},
+  ];
+  el('alloc-bars').innerHTML = sectors.map(s=>`
+<div class="alloc-row">
+  <div class="alloc-name">${s.name}</div>
+  <div class="alloc-bar"><div class="alloc-fill" style="width:${s.pct}%;background:${s.color}"></div></div>
+  <div class="alloc-pct">${s.pct}%</div>
+</div>`).join('');
+
+  // Watchlist
+  el('wl-grid').innerHTML = WATCHLIST.map(w=>{
+    const lp=liveP[w.ticker], price=lp?lp.price:0, ch=lp?lp.change:0;
+    const inZone=price>=w.zoneMin&&price<=w.zoneMax;
+    const pStr=price?'$'+price.toFixed(2):'—', chSign=ch>=0?'+':'', chC=ch>=0?'var(--g)':'var(--r)';
+    return `<div class="wl-card${inZone?' inzone':''}">
+  <div class="wl-rank">#${w.rank}</div>
+  <div class="wl-inner">
+    <div class="wl-ticker">
+      <span>${w.ticker}</span>
+      <span class="badge-${w.badge==='ALTA'?'alta':'media'}">${w.badge}</span>
+      ${inZone?'<span class="badge-zona">✓ EN ZONA</span>':''}
+    </div>
+    <div class="wl-name">${w.name}</div>
+    <div class="wl-desc">${w.desc}</div>
+    <div class="wl-price-row">
+      <div>
+        <div style="font-family:var(--mono);font-size:.55rem;color:var(--t3);margin-bottom:.2rem">PRECIO AHORA · LIVE</div>
+        <div class="wl-price-now" style="color:${chC}">${pStr}</div>
+        <div class="wl-price-change" style="color:${chC}">${chSign}${ch.toFixed(2)}%</div>
+      </div>
+      <div class="wl-zone">
+        <div class="wl-zone-label">Zona Ideal</div>
+        <div class="wl-zone-range">$${w.zoneMin} – $${w.zoneMax}</div>
+        <div class="wl-zone-target">12M $${w.target12m} · Bull $${w.bull}</div>
+      </div>
+    </div>
+    <div class="wl-score-bar"><div class="wl-score-fill" style="width:${w.score}%"></div></div>
+    <div class="wl-score-label">${w.score}/100</div>
+    <button class="wl-action-btn ${inZone?'buy':'watch'}">${inZone?'✅ COMPRAR — En zona':'👁 VIGILAR — Esperar rango'}</button>
+    <div class="wl-timing">📅 ${w.timing}</div>
+  </div>
+</div>`;
+  }).join('');
+
+  renderRebal();
+  renderDistribution(triiTotCOP, arqTotCOP, crypTotCOP, fondTotCOP);
+  renderMonthlyCuts(totalCOP);
+  renderProjections(totalCOP);
+}
+
+// ─────────────────────────────────────────────
+// DISTRIBUTION CHART (imagen 2)
+// ─────────────────────────────────────────────
+function renderDistribution(trii, arq, cryp, fond){
+  const total=trii+arq+cryp+fond||1;
+  const items=[
+    {label:'Trii COP',color:'#f5a623',val:trii},
+    {label:'ARQ USD', color:'#4f8ef7',val:arq},
+    {label:'Cripto',  color:'#b388ff',val:cryp},
+    {label:'Fondos',  color:'#00e676',val:fond},
+  ];
+  const barEl=document.getElementById('dist-bar');
+  const legEl=document.getElementById('dist-legend');
+  if(!barEl||!legEl) return;
+
+  barEl.innerHTML=items.map(it=>{
+    const pct=(it.val/total*100).toFixed(1);
+    return `<div style="flex:${pct};background:${it.color};display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;font-weight:700;color:#000;min-width:${pct<8?'0':'auto'}">${pct>5?pct+'%':''}</div>`;
+  }).join('');
+
+  legEl.innerHTML=items.map(it=>{
+    const pct=(it.val/total*100).toFixed(1);
+    return `<div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:8px;padding:.65rem .85rem">
+  <div style="display:flex;align-items:center;gap:.45rem;margin-bottom:.35rem">
+    <div style="width:10px;height:10px;border-radius:50%;background:${it.color}"></div>
+    <span style="font-family:var(--mono);font-size:.62rem;color:var(--t2)">${it.label} · ${pct}%</span>
+  </div>
+  <div style="font-family:var(--mono);font-size:1.05rem;font-weight:700">$${Math.round(it.val).toLocaleString('es-CO')}</div>
+  <div style="font-family:var(--mono);font-size:.6rem;color:var(--t3)">≈ $${Math.round(it.val/TRM).toLocaleString('en-US')} USD</div>
+</div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+// MONTHLY CUTS
+// ─────────────────────────────────────────────
+// monthlyCuts is declared in the state block at top of script
+
+function renderMonthlyCuts(currentCOP){
+  monthlyCuts[monthlyCuts.length-1].cop = currentCOP;
+  monthlyCuts[monthlyCuts.length-1].usd = Math.round(currentCOP/TRM);
+
+  const el=document.getElementById('monthly-cuts');
+  if(!el) return;
+  el.innerHTML=monthlyCuts.map((m,i)=>{
+    const isCurrent=i===monthlyCuts.length-1;
+    const hasData=m.cop>0;
+    const prev=i>0?monthlyCuts[i-1].cop:0;
+    const growth=prev>0&&hasData?((m.cop-prev)/prev*100):null;
+    const gColor=growth===null?'var(--t3)':growth>=0?'var(--g)':'var(--r)';
+    return `<div style="background:${isCurrent?'var(--bd)':'var(--bg3)'};border:1px solid ${isCurrent?'rgba(79,142,247,.3)':'var(--bdr)'};border-radius:8px;padding:.6rem .75rem">
+  <div style="font-family:var(--mono);font-size:.57rem;color:${isCurrent?'var(--b)':'var(--t3)'};text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem">${m.month}${isCurrent?' · ACTUAL':''}</div>
+  ${hasData
+    ? `<div style="font-family:var(--mono);font-size:.85rem;font-weight:700">$${Math.round(m.cop/1e6).toFixed(1)}M COP</div>
+       <div style="font-family:var(--mono);font-size:.6rem;color:var(--t2)">≈ $${(m.usd/1000).toFixed(1)}K USD</div>
+       ${growth!==null?`<div style="font-family:var(--mono);font-size:.6rem;color:${gColor};margin-top:.2rem">${growth>=0?'+':''}${growth.toFixed(1)}%</div>`:''}`
+    : `<div style="font-family:var(--mono);font-size:.75rem;color:var(--t3)">Sin datos</div>
+       <div style="font-family:var(--mono);font-size:.58rem;color:var(--t3)">Actualizar al 4/${i+1<10?'0'+(i+1):i+1}</div>
+       <button onclick="setCut(${i})" style="margin-top:.3rem;font-family:var(--mono);font-size:.55rem;padding:.18rem .45rem;border:1px solid var(--bdr2);border-radius:4px;background:var(--bg4);color:var(--t2);cursor:pointer">+ Ingresar</button>`
+  }
+</div>`;
+  }).join('');
+}
+
+function setCut(idx){
+  const val=parseFloat(prompt(`Patrimonio total al día 4 del mes (COP):
+Ej: 175000000`));
+  if(!val||val<=0) return;
+  monthlyCuts[idx].cop=val; monthlyCuts[idx].usd=Math.round(val/TRM);
+  renderMonthlyCuts(0);
+  toast('Corte guardado ✓','g');
+}
+
+// ─────────────────────────────────────────────
+// PROJECTIONS 12M (imagen 3)
+// ─────────────────────────────────────────────
+function renderProjections(totalCOP){
+  const projEl=document.getElementById('proj-cards');
+  const balEl=document.getElementById('bal-table');
+  if(!projEl||!balEl) return;
+
+  const bear=totalCOP*1.05, base=totalCOP*1.22, bull=totalCOP*1.45;
+  const bUSD=bear/TRM, baseUSD=base/TRM, bullUSD=bull/TRM;
+
+  projEl.innerHTML=[
+    {key:'BEAR',pct:'+5%',cop:bear,usd:bUSD,color:'var(--r)',bg:'var(--rd)',
+     desc:'Recesión US, BTC $55K, elecciones adversas Colombia, NVDA miss, fondos flat'},
+    {key:'BASE',pct:'+22%',cop:base,usd:baseUSD,color:'var(--a)',bg:'var(--ad)',
+     desc:'S&P +10%, NVDA beat May 20, BTC $100K, fondos +15% E.A., TRM $3,800'},
+    {key:'BULL',pct:'+45%',cop:bull,usd:bullUSD,color:'var(--g)',bg:'var(--gd)',
+     desc:'BTC $143K, NVDA $240, META $850, fondos dinámico +30%, AI boom'},
+  ].map(p=>`<div style="background:${p.bg};border:1px solid ${p.color}33;border-radius:11px;padding:1.1rem 1.3rem">
+  <div style="font-family:var(--mono);font-size:.6rem;color:${p.color};letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem">🎯 ${p.key}</div>
+  <div style="font-family:var(--display);font-size:2.2rem;font-weight:800;color:${p.color};line-height:1">${p.pct}</div>
+  <div style="font-family:var(--mono);font-size:.88rem;font-weight:700;margin-top:.45rem">$${Math.round(p.cop).toLocaleString('es-CO')} COP</div>
+  <div style="font-family:var(--mono);font-size:.7rem;color:${p.color};margin-top:.15rem">≈ $${Math.round(p.usd).toLocaleString('en-US')} USD</div>
+  <div style="font-size:.7rem;color:var(--t2);margin-top:.6rem;line-height:1.5">${p.desc}</div>
+</div>`).join('');
+
+  // Strategic rebalancing table
+  const suggestions=[
+    {icon:'⚠️',action:'Salir / Reducir NKE',  port:'Trii',  prio:'ALTA',    what:'Vender ~39 acc. EPS -42%, sin catalizador. Rotar capital a MSFT/AVGO', cap:'~$6.4M COP liberados', impact:'Reduce drag, mejora calidad'},
+    {icon:'⚠️',action:'Reducir SURA + PEI',   port:'Trii',  prio:'ALTA',    what:'Reducir 50% pre-elecciones Colombia 2026. Rotar a USD',                cap:'~$4.5M COP → USD',    impact:'Menos riesgo político local'},
+    {icon:'✅',action:'Engrosar MSFT',          port:'Trii',  prio:'ALTA',    what:'$390-415 USD = zona de compra. Core position institucional',           cap:'$1-2M COP',           impact:'+Calidad, +estabilidad'},
+    {icon:'✅',action:'Engrosar META',           port:'Trii/ARQ',prio:'ALTA', what:'$580-625 USD. Target $725 (+17%). 96% analistas Buy',                  cap:'$1-2M COP',           impact:'+Crecimiento sólido'},
+    {icon:'✅',action:'Engrosar 500 Acciones US',port:'Fondos',prio:'ALTA',  what:'Mejor performer. Aumentar posición a meta $2-3M COP',                  cap:'+$1.5-2.5M COP',     impact:'+Exposición S&P eficiente'},
+    {icon:'⚡',action:'Monitorear NVDA May 20', port:'ARQ',   prio:'CRÍTICO', what:'Si baja post-earnings → promediar con SGOV dry powder',                cap:'$2,182 SGOV disponible',impact:'Aprovecha volatilidad'},
+    {icon:'🔵',action:'Iniciar GOOG',            port:'ARQ',   prio:'ALTA',   what:'Catch-up vs META/MSFT. P/E ~20x. Ya en zona de entrada',               cap:'$500-800 USD',        impact:'Diversifica big tech'},
+    {icon:'🔵',action:'Iniciar AVGO',            port:'ARQ',   prio:'MEDIA',  what:'Primera posición $210-245. Diversifica semis fuera de NVDA',           cap:'$500-1,000 USD',     impact:'Diversifica concentración'},
+    {icon:'⚠️',action:'Consolidar AIQ + QQQM',  port:'ARQ',   prio:'MEDIA',  what:'Overlap NVDA en 4 vehículos. Consolidar en VOO',                       cap:'Neutral',            impact:'Diversificación real'},
+    {icon:'💡',action:'Swap BNB → SOL',          port:'Cripto',prio:'BAJA',   what:'SOL mayor upside asimétrico. ETF en proceso',                          cap:'Swap $30',           impact:'+Potencial cripto'},
+  ];
+
+  const prioColor={'ALTA':'var(--r)','MEDIA':'var(--a)','BAJA':'var(--t2)','CRÍTICO':'#ff00aa'};
+  const capColor={'ALTA':'var(--g)','MEDIA':'var(--a)','BAJA':'var(--t2)','CRÍTICO':'#ff00aa'};
+
+  balEl.innerHTML=`
+<div style="display:grid;grid-template-columns:220px 80px 65px 1fr 180px 180px;gap:.5rem;padding:.6rem .95rem;background:var(--bg4);border-bottom:1px solid var(--bdr);font-family:var(--mono);font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em">
+  <div>Acción</div><div>Portafolio</div><div>Prioridad</div><div>Qué hacer</div><div>Capital estimado</div><div>Impacto</div>
+</div>
+${suggestions.map(s=>`<div style="display:grid;grid-template-columns:220px 80px 65px 1fr 180px 180px;gap:.5rem;padding:.75rem .95rem;border-bottom:1px solid var(--bdr);align-items:center" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background='transparent'">
+  <div style="font-size:.78rem;font-weight:600">${s.icon} ${s.action}</div>
+  <div style="font-family:var(--mono);font-size:.65rem;color:var(--t2)">${s.port}</div>
+  <div style="font-family:var(--mono);font-size:.65rem;font-weight:700;color:${prioColor[s.prio]||'var(--t2)'}">${s.prio}</div>
+  <div style="font-size:.72rem;color:var(--t2);line-height:1.45">${s.what}</div>
+  <div style="font-family:var(--mono);font-size:.72rem;font-weight:700;color:${capColor[s.prio]}">${s.cap}</div>
+  <div style="font-size:.7rem;color:var(--t2)">${s.impact}</div>
+</div>`).join('')}`;
+}
+
+function renderRebal(){
+  el('rebal-rows').innerHTML = REBAL.map(r=>{
+    const lp=liveP[r.ticker], p=lp?lp.price:0, ch=lp?lp.change:0;
+    const pStr=p?'$'+p.toFixed(2):'—';
+    const chStr=lp?`<span style="font-size:.6rem;color:${ch>=0?'var(--g)':'var(--r)'};font-family:var(--mono)">${ch>=0?'+':''}${ch.toFixed(2)}%</span>`:'';
+    const aCls=r.action==='BUY'?'rebal-buy':r.action==='REDUCE'?'rebal-reduce':'rebal-hold';
+    const aTxt=r.action==='BUY'?'COMPRAR':r.action==='REDUCE'?'REDUCIR':'MANTENER';
+    const cCls=r.conv==='Alta'?'rebal-conv-alta':r.conv==='Media'?'rebal-conv-media':'rebal-conv-baja';
+    return `<div class="rebal-row">
+  <div class="rebal-ticker">${r.ticker}</div>
+  <div class="rebal-thesis">${r.thesis}</div>
+  <div><div class="rebal-price">${pStr}</div>${chStr}</div>
+  <div class="rebal-range">$${r.zoneMin}–$${r.zoneMax}</div>
+  <div><span class="${aCls}">${aTxt}</span></div>
+  <div class="${cCls}">${r.conv}</div>
+</div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+// BUILD ASSET CARD
+// ─────────────────────────────────────────────
+function buildAssetCard(o){
+  const {idx,port,pos,action,borderCol,statusText,statusColor,priceDisp,manualBtn,curVal,totalAlt,capDisp,capAlt,pnlMain,pnlAlt,pnlPct,pnlClass,priceUnit,buyDisp,buyAlt,stopDisp,stopAlt,bearDisp,baseDisp,bullDisp} = o;
+  const al = actionLabel(action);
+  const rat = actionRationale(pos, 0, action);
+  const s = pnlPct>=0?'+':'';
+  const isCripto = port==='cripto';
+  const cardId = `spark-${pos.ticker}-${idx}`;
+
+  return `<div class="ac" style="${borderCol?'border-color:'+borderCol:''}">
+<div class="ac-top">
+  <div class="ac-ticker">${pos.ticker}</div>
+  <div>
+    <div class="ac-name">${pos.name}</div>
+    <div class="ac-sub">${isCripto?'Cripto · '+priceUnit:priceUnit+' Listed'}</div>
+    <span class="ac-action ${action}">${al}</span>
+    <div class="ac-rationale">${rat}</div>
+  </div>
+  <div class="ac-price-block">
+    <div class="ac-price" style="color:${pnlPct>=0?'var(--g)':'var(--r)'}">${priceDisp}</div>
+    <div class="ac-price-sub">${pos.units} unidades · ${priceUnit} Listed</div>
+    <div class="ac-status" style="color:${statusColor}">${statusText}</div>
+    ${manualBtn}
+  </div>
+</div>
+<div class="ac-stats">
+  <div class="ac-stat"><div class="ac-stat-label">Posiciones</div><div class="ac-stat-val">${pos.units}</div><div class="ac-stat-sub">unidades</div></div>
+  <div class="ac-stat"><div class="ac-stat-label">Precio Entrada</div><div class="ac-stat-val">${capDisp}</div><div class="ac-stat-sub">${capAlt}</div></div>
+  <div class="ac-stat"><div class="ac-stat-label">Valor Actual</div><div class="ac-stat-val" style="color:${pnlPct>=0?'var(--g)':'var(--r)'}">${priceDisp.split('·')[0].trim()}</div></div>
+  <div class="ac-stat"><div class="ac-stat-label">Valor Total</div><div class="ac-stat-val" style="color:var(--b)">${curVal}</div><div class="ac-stat-sub">${totalAlt}</div></div>
+</div>
+<div class="ac-mini-chart">
+  <div class="mc-tabs">
+    <span class="chart-tab on" onclick="switchCardChart('${pos.ticker}',${idx},'${port}',this,'1W')">1S</span>
+    <span class="chart-tab" onclick="switchCardChart('${pos.ticker}',${idx},'${port}',this,'1M')">1M</span>
+    <span class="chart-tab" onclick="switchCardChart('${pos.ticker}',${idx},'${port}',this,'3M')">3M</span>
+  </div>
+  <div class="mc-wrap"><canvas id="${cardId}"></canvas></div>
+</div>
+<div class="ac-pnl">
+  <div class="pnl-block ${pnlClass}"><div class="pnl-label">Ganancia / Pérdida en ${priceUnit}</div><div class="pnl-val">${pnlMain}</div><span class="pnl-pct">${s}${pnlPct.toFixed(2)}%</span></div>
+  <div class="pnl-block ${pnlClass}"><div class="pnl-label">Equivalente ${priceUnit==='COP'?'Dólares':'Pesos'}</div><div class="pnl-val">${pnlAlt}</div><span class="pnl-pct">${s}${pnlPct.toFixed(2)}%</span></div>
+</div>
+<div class="ac-tesis">
+  <div class="tb tesis-bg"><div class="tb-hd"><span>✅</span> Tesis de inversión</div><div class="tb-text">${pos.tesis}</div></div>
+  <div class="tb strat-bg"><div class="tb-hd" style="color:var(--b)"><span>📐</span> Estrategia</div><div class="tb-text">${pos.strat}</div></div>
+</div>
+<div class="ac-targets">
+  <div class="target-block"><div class="target-hd" style="color:var(--b)">Zona DCA / Engrosar</div>
+    <div class="target-box buy-box"><span class="target-icon">📥</span><div><div class="target-label">DCA si baja a</div><div class="target-price bc">${buyDisp}</div><div class="target-sub">${buyAlt}</div></div></div>
+  </div>
+  <div class="target-block"><div class="target-hd" style="color:var(--r)">Stop Loss</div>
+    <div class="target-box stop-box"><span class="target-icon">🔴</span><div><div class="target-label">Vender si baja a</div><div class="target-price rc">${stopDisp}</div><div class="target-sub">${stopAlt}</div></div></div>
+  </div>
+</div>
+<div class="ac-scenarios">
+  <div class="sc bear"><div class="sc-label">🐻 Bear 12M</div><div class="sc-val">${bearDisp}</div></div>
+  <div class="sc base"><div class="sc-label">📊 Base 12M</div><div class="sc-val">${baseDisp}</div></div>
+  <div class="sc bull"><div class="sc-label">🐂 Bull 12M</div><div class="sc-val">${bullDisp}</div></div>
+</div>
+<div class="ac-actions">
+  <button class="ac-btn buy-btn" onclick="openBuyModal('${port}',${idx})">📈 Engrosar</button>
+  <button class="ac-btn sell-btn" onclick="openSellModal('${port}',${idx})">📤 Vender</button>
+  <button class="ac-btn" onclick="editPos('${port}',${idx})">✏️ Editar zonas</button>
+</div>
+</div>`;
+}
+
+// ─────────────────────────────────────────────
+// RENDER ALL
+// ─────────────────────────────────────────────
+// ─────────────────────────────────────────────
+// SORT ASSETS
+// ─────────────────────────────────────────────
+function setSort(port, order, btnEl){
+  sortOrder[port] = order;
+  // update button styles
+  ['def','desc','asc'].forEach(o=>{
+    const b=document.getElementById(`sort-${port}-${o}`);
+    if(b) b.classList.toggle('on', o===order);
+  });
+  if(port==='trii') renderTrii();
+  else if(port==='arq') renderArq();
+  else renderCripto();
+}
+
+function sortedPositions(positions, port){
+  const order=sortOrder[port]||'default';
+  if(order==='default') return [...positions];
+  return [...positions].sort((a,b)=>{
+    const lpA=liveP[a.ticker]||crypP[a.coinId]; const lpB=liveP[b.ticker]||crypP[b.coinId];
+    const prA=lpA?(lpA.price||lpA.usd):a.entry; const prB=lpB?(lpB.price||lpB.usd):b.entry;
+    const pnlA=(prA-a.entry)/a.entry*100; const pnlB=(prB-b.entry)/b.entry*100;
+    return order==='desc'?pnlB-pnlA:pnlA-pnlB;
+  });
+}
+
+function renderAll(){
+  renderTrii();
+  renderArq();
+  renderCripto();
+  renderFondos();
+  renderResumen();
+  updateClock();
+  // Draw charts after DOM is ready
+  setTimeout(()=>{
+    drawHeroChart('trii','1W');
+    drawHeroChart('arq','1W');
+  }, 200);
+}
+
+// ─────────────────────────────────────────────
+// CHARTS
+// ─────────────────────────────────────────────
+async function fetchChartData(ticker, range){
+  if(!FINNHUB_KEY) return null;
+  const mapped = (ticker in TICKER_MAP)?TICKER_MAP[ticker]:ticker;
+  if(!mapped) return null;
+  const now=Math.floor(Date.now()/1000), days=range==='1W'?7:range==='1M'?30:90;
+  try{
+    const r=await fetch(`https://finnhub.io/api/v1/stock/candle?symbol=${mapped}&resolution=D&from=${now-days*86400}&to=${now}&token=${FINNHUB_KEY}`,{signal:AbortSignal.timeout(8000)});
+    if(!r.ok) return null;
+    const d=await r.json();
+    return d&&d.s!=='no_data'&&d.c?{closes:d.c,timestamps:d.t}:null;
+  }catch(e){return null;}
+}
+
+function makeChart(canvasId, labels, data, isCOP){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas) return;
+  if(chartInst[canvasId]) chartInst[canvasId].destroy();
+  const up=data[data.length-1]>=data[0];
+  chartInst[canvasId]=new Chart(canvas,{
+    type:'line',
+    data:{labels,datasets:[{data,borderColor:up?'#00e676':'#f03e4e',backgroundColor:up?'rgba(0,230,118,.07)':'rgba(240,62,78,.07)',borderWidth:1.5,fill:true,tension:.4,pointRadius:0,pointHoverRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0e0e10',borderColor:'rgba(255,255,255,.07)',borderWidth:1,titleColor:'#555',bodyColor:'#e8eaf0',titleFont:{family:'JetBrains Mono',size:9},bodyFont:{family:'JetBrains Mono',size:11,weight:'600'},callbacks:{label:ctx=>' $'+(isCOP?Math.round(ctx.parsed.y).toLocaleString('es-CO')+' COP':ctx.parsed.y.toFixed(2)+' USD')}}},scales:{x:{display:false},y:{display:false,grace:'4%'}}}
+  });
+}
+
+async function drawHeroChart(port, range){
+  const canvasId=`hc-${port}`;
+  if(!document.getElementById(canvasId)) return;
+  const isCOP=port==='trii';
+  const proxy=port==='trii'?'VOO':'QQQ';
+  let closes=[],timestamps=[];
+  const data=await fetchChartData(proxy,range);
+  if(data&&data.closes&&data.closes.length>1){closes=data.closes;timestamps=data.timestamps;}
+  else{
+    const positions=isCOP?triiPos:arqPos;
+    let base=0, cur=0;
+    positions.forEach(p=>{base+=p.entry*(isCOP?1:1); const lp=liveP[p.ticker]; cur+=(lp?lp.price:p.entry/(isCOP?1:1))*p.units*(isCOP?1:1);});
+    if(isCOP){base=triiPos.reduce((s,p)=>s+p.entry*p.units,0); cur=triiPos.reduce((s,p)=>{ const lp=liveP[p.ticker]; return s+(lp?lp.price*TRM:p.entry)*p.units; },0);}
+    else{base=ARQ_CAPITAL; cur=arqPos.reduce((s,p)=>{ const lp=liveP[p.ticker]; return s+(lp?lp.price:p.entry)*p.units; },0);}
+    const pts=range==='1W'?7:range==='1M'?30:90;
+    for(let i=0;i<pts;i++){closes.push(base+(cur-base)*(i/(pts-1))+(Math.random()-.49)*(Math.abs(cur-base)*.06));const d=new Date();d.setDate(d.getDate()-(pts-1-i));timestamps.push(Math.floor(d/1000));}
+    closes[pts-1]=cur;
+  }
+  const vals=isCOP?closes.map(c=>c*TRM):closes;
+  const lbls=timestamps.map(t=>{const d=new Date(t*1000);return `${d.getDate()}/${d.getMonth()+1}`;});
+  makeChart(canvasId,lbls,vals,isCOP);
+}
+
+async function switchHeroChart(port,el,range){
+  el.closest('.chart-tabs').querySelectorAll('.chart-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  await drawHeroChart(port,range);
+}
+
+async function switchCardChart(ticker,idx,port,el,range){
+  el.closest('.mc-tabs').querySelectorAll('.chart-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  const isCOP=port==='trii';
+  const canvasId=`spark-${ticker}-${idx}`;
+  const data=await fetchChartData(ticker,range);
+  if(data&&data.closes){
+    const vals=isCOP?data.closes.map(c=>c*TRM):data.closes;
+    const lbls=data.timestamps.map(t=>{const d=new Date(t*1000);return`${d.getDate()}/${d.getMonth()+1}`;});
+    makeChart(canvasId,lbls,vals,isCOP);
+  }
+}
+
+// ─────────────────────────────────────────────
+// MODALS — BUY / SELL / EDIT / MANUAL PRICE
+// ─────────────────────────────────────────────
+function getPositions(port){ return port==='trii'?triiPos:port==='arq'?arqPos:criptoPos; }
+
+function openBuyModal(port,idx){
+  const pos=getPositions(port)[idx];
+  const lp=liveP[pos.ticker]; const live=lp?lp.price:pos.entry;
+  const unit=port==='trii'?'COP':'USD';
+  const cash=port==='trii'?cashPools.trii:cashPools.arq;
+  const cashStr=port==='trii'?'$'+Math.round(cash).toLocaleString('es-CO')+' COP':'$'+cash.toFixed(2)+' USD';
+  showModal(`📈 Engrosar ${pos.ticker}`,`
+<div style="font-family:var(--mono);font-size:.7rem;color:var(--t2);margin-bottom:.85rem">Precio live: <b style="color:var(--g)">$${live.toFixed(2)} ${unit}</b> · Cash disponible: <b style="color:var(--a)">${cashStr}</b></div>
+<div class="modal-grid">
+  <div class="mf"><label>Unidades a comprar</label><input id="mb-units" type="number" step="0.0001" value="1"></div>
+  <div class="mf"><label>Precio ${unit}</label><input id="mb-price" type="number" value="${live.toFixed(2)}"></div>
+</div>
+<div id="mb-total" style="font-family:var(--mono);font-size:.75rem;color:var(--b);margin-top:.5rem">Total: —</div>
+<div class="mf" style="margin-top:.7rem"><label>Pagar con</label><select id="mb-source"><option value="cash">💰 Cash disponible</option><option value="external">🏦 Capital externo (depósito nuevo)</option></select></div>
+<script>['mb-units','mb-price'].forEach(id=>document.getElementById(id).oninput=function(){const u=parseFloat(document.getElementById('mb-units').value)||0,p=parseFloat(document.getElementById('mb-price').value)||0;document.getElementById('mb-total').textContent='Total: $'+(u*p).toFixed(2)+' ${unit}';});<\/script>`,
+[{text:'Confirmar',cls:'primary',fn:`confirmBuy('${port}',${idx})`},{text:'Cancelar',cls:'',fn:'closeModal()'}]);
+}
+
+function confirmBuy(port,idx){
+  const positions=getPositions(port), pos=positions[idx];
+  const u=parseFloat(document.getElementById('mb-units').value)||0;
+  const p=parseFloat(document.getElementById('mb-price').value)||pos.entry;
+  const src=document.getElementById('mb-source')?.value||'external';
+  if(!u){toast('Ingresa unidades válidas','r');return;}
+  const cost=u*p;
+  if(src==='cash'){
+    const pool=cashPools[port]||0;
+    if(cost>pool){toast('Cash insuficiente. Usa Capital externo.','r');return;}
+    cashPools[port]=pool-cost;
+  }
+  const oldCost=pos.entry*pos.units;
+  pos.units+=u; pos.entry=(oldCost+cost)/pos.units;
+  closeModal(); renderAll();
+  const src2=src==='cash'?'descontado del Cash Pool':'capital externo ingresado';
+  toast(`${pos.ticker} engrosado (${src2}). Prom: $${pos.entry.toFixed(2)}`,'g');
+}
+
+function openSellModal(port,idx){
+  const pos=getPositions(port)[idx];
+  const lp=liveP[pos.ticker]; const live=lp?lp.price:pos.entry;
+  const unit=port==='trii'?'COP':'USD';
+  showModal(`📤 Vender ${pos.ticker}`,`
+<div style="font-family:var(--mono);font-size:.7rem;color:var(--t2);margin-bottom:.85rem">Precio live: <b>$${live.toFixed(2)} ${unit}</b> · Max: ${pos.units} u</div>
+<div class="modal-grid">
+  <div class="mf"><label>Unidades a vender</label><input id="ms-units" type="number" step="0.0001" max="${pos.units}" value="${pos.units}"></div>
+  <div class="mf"><label>Precio ${unit}</label><input id="ms-price" type="number" value="${live.toFixed(2)}"></div>
+</div>
+<div id="ms-total" style="font-family:var(--mono);font-size:.75rem;color:var(--a);margin-top:.5rem">Recibirás: —</div>
+<div class="mf" style="margin-top:.7rem"><label>Destino del capital</label><select id="ms-dest"><option value="cash">💰 Cash Pool (disponible para reinvertir)</option><option value="cashout">🏧 Cashout (retirar fuera del portafolio)</option></select></div>
+<script>['ms-units','ms-price'].forEach(id=>document.getElementById(id).oninput=function(){const u=parseFloat(document.getElementById('ms-units').value)||0,p=parseFloat(document.getElementById('ms-price').value)||0;document.getElementById('ms-total').textContent='Recibirás: $'+(u*p).toFixed(2)+' ${unit}';});<\/script>`,
+[{text:'Confirmar Venta',cls:'danger',fn:`confirmSell('${port}',${idx})`},{text:'Cancelar',cls:'',fn:'closeModal()'}]);
+}
+
+function confirmSell(port,idx){
+  const positions=getPositions(port), pos=positions[idx];
+  const u=parseFloat(document.getElementById('ms-units').value)||0;
+  const p=parseFloat(document.getElementById('ms-price').value)||pos.entry;
+  const dest=document.getElementById('ms-dest')?.value||'cash';
+  if(!u||u>pos.units){toast('Unidades inválidas','r');return;}
+  const proceeds=u*p;
+  pos.units-=u;
+  if(dest==='cash'){
+    if(port==='trii') cashPools.trii+=proceeds;
+    else cashPools.arq+=proceeds;
+  }
+  if(pos.units<=0.00001) positions.splice(idx,1);
+  closeModal(); renderAll();
+  const unit=port==='trii'?'COP':'USD';
+  const destStr=dest==='cash'?'→ Cash Pool (disponible para reinvertir)':'→ Cashout (retirado del portafolio)';
+  toast(`${pos.ticker}: $${proceeds.toFixed(2)} ${unit} ${destStr}`,'g');
+}
+
+function editPos(port,idx){
+  const pos=getPositions(port)[idx];
+  showModal(`✏️ Editar zonas — ${pos.ticker}`,`
+<div class="modal-grid">
+  <div class="mf"><label>Precio Entrada</label><input id="ep-entry" type="number" value="${pos.entry}"></div>
+  <div class="mf"><label>Unidades</label><input id="ep-units" type="number" step="0.00001" value="${pos.units}"></div>
+  <div class="mf"><label>Buy Zone Min</label><input id="ep-bmin" type="number" value="${pos.buyMin}"></div>
+  <div class="mf"><label>Buy Zone Max</label><input id="ep-bmax" type="number" value="${pos.buyMax}"></div>
+  <div class="mf"><label>Stop Loss</label><input id="ep-stop" type="number" value="${pos.stop}"></div>
+  <div class="mf"><label>Target Base</label><input id="ep-base" type="number" value="${pos.base}"></div>
+</div>`,
+[{text:'Guardar',cls:'primary',fn:`saveEdit('${port}',${idx})`},{text:'Cancelar',cls:'',fn:'closeModal()'}]);
+}
+
+function saveEdit(port,idx){
+  const pos=getPositions(port)[idx];
+  pos.entry =parseFloat(document.getElementById('ep-entry').value)||pos.entry;
+  pos.units =parseFloat(document.getElementById('ep-units').value)||pos.units;
+  pos.buyMin=parseFloat(document.getElementById('ep-bmin').value)||pos.buyMin;
+  pos.buyMax=parseFloat(document.getElementById('ep-bmax').value)||pos.buyMax;
+  pos.stop  =parseFloat(document.getElementById('ep-stop').value)||pos.stop;
+  pos.base  =parseFloat(document.getElementById('ep-base').value)||pos.base;
+  closeModal(); renderAll();
+  toast('Posición actualizada ✓','g');
+}
+
+function openManualPrice(port,idx){
+  const pos=getPositions(port)[idx], unit=port==='trii'?'COP':'USD';
+  const current = pos.manualPrice || pos.entry;
+  showModal(`✏️ Precio manual — ${pos.ticker}`,`
+<div style="font-family:var(--mono);font-size:.7rem;color:var(--t2);margin-bottom:.85rem">
+  Precio de entrada: <b>$${pos.entry.toLocaleString()} ${unit}</b><br>
+  ${pos.manualPrice?`Precio manual actual: <b style="color:var(--a)">$${pos.manualPrice.toLocaleString()} ${unit}</b><br>`:''}
+  Ingresa el precio actual según tu plataforma (Trii, Bloomberg, etc.)
+</div>
+<div class="mf"><label>Precio actual ${unit}</label><input id="mp-price" type="number" step="${port==='trii'?'100':'0.01'}" value="${current}"></div>
+<div style="font-family:var(--mono);font-size:.6rem;color:var(--t3);margin-top:.5rem">💡 Este precio queda guardado en la posición y no se borra al hacer scroll o actualizar.</div>`,
+[{text:'Aplicar y guardar',cls:'primary',fn:`applyManualPrice('${port}',${idx})`},{text:'Borrar precio manual',cls:'',fn:`clearManualPrice('${port}',${idx})`},{text:'Cancelar',cls:'',fn:'closeModal()'}]);
+}
+
+function applyManualPrice(port,idx){
+  const pos=getPositions(port)[idx];
+  const p=parseFloat(document.getElementById('mp-price').value);
+  if(!p||p<=0){toast('Precio inválido','r');return;}
+  // Save permanently on the position object — survives re-renders
+  pos.manualPrice = p;
+  pos.manualPriceDate = new Date().toLocaleDateString('es-CO');
+  // Also update liveP so it's used immediately in current session
+  liveP[pos.ticker]={price:p, prev:pos.entry, change:((p-pos.entry)/pos.entry*100), manual:true};
+  closeModal(); renderAll();
+  toast(`✏️ Precio manual ${pos.ticker}: $${p.toLocaleString()} guardado ✓`,'g');
+}
+
+function clearManualPrice(port,idx){
+  const pos=getPositions(port)[idx];
+  delete pos.manualPrice;
+  delete pos.manualPriceDate;
+  delete liveP[pos.ticker];
+  closeModal(); renderAll();
+  toast(`Precio manual ${pos.ticker} eliminado`,'a');
+}
+
+// ─────────────────────────────────────────────
+// ADD POSITIONS
+// ─────────────────────────────────────────────
+async function addPos(port){
+  const prefix=port==='trii'?'nt':'na';
+  const ticker=document.getElementById(prefix+'-ticker').value.trim().toUpperCase();
+  const name  =document.getElementById(prefix+'-name').value.trim()||ticker;
+  const entry =parseFloat(document.getElementById(prefix+'-entry').value);
+  const units =parseFloat(document.getElementById(prefix+'-units').value);
+  if(!ticker||!entry||!units){toast('Completa ticker, precio y unidades','r');return;}
+  // Auto-register ticker in TICKER_MAP so live prices work
+  if(!(ticker in TICKER_MAP)){
+    // For Trii: strip CO suffix for Finnhub mapping; for ARQ: use as-is
+    const mapped=port==='trii'?ticker.replace(/CO$/,'').replace('BRKB','BRK.B'):ticker;
+    TICKER_MAP[ticker]=mapped;
+  }
+  const newPos={id:ticker.toLowerCase()+Date.now(),ticker,name,entry,units,
+    buyMin:entry*.92,buyMax:entry*.98,stop:entry*.85,bear:entry*.8,base:entry*1.2,bull:entry*1.5,
+    tesis:'Nueva posición.',strat:'Definir estrategia.'};
+  if(port==='trii') triiPos.push(newPos); else arqPos.push(newPos);
+  ['ticker','name','entry','units'].forEach(f=>{const e=document.getElementById(prefix+'-'+f);if(e)e.value='';});
+  toast(`Conectando ${ticker} a precios live…`,'b');
+  const prices=await fetchPrices([ticker]);
+  Object.assign(liveP,prices);
+  if(liveP[ticker]) toast(`${ticker} conectado live: $${liveP[ticker].price.toFixed(2)} ✓`,'g');
+  else toast(`${ticker} agregado. Sin precio live — verifica el ticker en Finnhub.`,'a');
+  renderAll();
+}
+
+async function addCrypto(){
+  const coinId=document.getElementById('nc-id').value.trim().toLowerCase();
+  const ticker=document.getElementById('nc-ticker').value.trim().toUpperCase();
+  const name  =document.getElementById('nc-name').value.trim()||ticker;
+  const entry =parseFloat(document.getElementById('nc-entry').value);
+  const units =parseFloat(document.getElementById('nc-units').value);
+  if(!coinId||!ticker||!entry||!units){toast('Completa todos los campos','r');return;}
+  criptoPos.push({id:ticker.toLowerCase()+Date.now(),coinId,ticker,name,entry,units,
+    buyMin:entry*.85,buyMax:entry*.95,stop:entry*.75,bear:entry*.7,base:entry*1.5,bull:entry*2.5,
+    tesis:'Nueva posición cripto.',strat:'Definir estrategia.'});
+  ['id','ticker','name','entry','units'].forEach(f=>{const e=document.getElementById('nc-'+f);if(e)e.value='';});
+  toast(`Obteniendo precio live para ${ticker}…`,'b');
+  const fresh=await fetchCrypto();
+  Object.assign(crypP,fresh);
+  renderCripto();
+  renderResumen();
+  toast(`${ticker} agregado ✓`,'g');
+}
+
+function addFondo(){
+  const name=document.getElementById('nf-name').value.trim();
+  const tipo=document.getElementById('nf-tipo').value;
+  const entidad=document.getElementById('nf-entidad').value.trim()||'—';
+  const entrada=parseFloat(document.getElementById('nf-entrada').value)||0;
+  const actual =parseFloat(document.getElementById('nf-actual').value)||entrada;
+  const notas  =document.getElementById('nf-notas').value.trim()||'';
+  if(!name||!entrada){toast('Completa nombre y capital','r');return;}
+  fondos.push({id:'f'+Date.now(),name,tipo,entidad,entrada,actual,notas});
+  ['name','entidad','entrada','actual','notas'].forEach(f=>{const e=document.getElementById('nf-'+f);if(e)e.value='';});
+  renderFondos(); renderResumen();
+  toast(`Fondo "${name}" agregado ✓`,'g');
+}
+
+function saveFondo(idx){
+  fondos[idx].entrada=parseFloat(document.getElementById(`fe-ent-${idx}`).value)||fondos[idx].entrada;
+  fondos[idx].actual =parseFloat(document.getElementById(`fe-act-${idx}`).value)||fondos[idx].actual;
+  fondos[idx].name   =document.getElementById(`fe-nom-${idx}`).value||fondos[idx].name;
+  fondos[idx].notas  =document.getElementById(`fe-not-${idx}`).value||fondos[idx].notas;
+  renderFondos(); renderResumen();
+  toast('Fondo actualizado ✓','g');
+}
+
+function liquidarFondo(idx){
+  if(!confirm(`¿Liquidar fondo "${fondos[idx].name}"?`)) return;
+  fondos.splice(idx,1);
+  renderFondos(); renderResumen();
+  toast('Fondo liquidado','a');
+}
+
+function depositCash(port){
+  const input=document.getElementById(`cp-${port}-input`);
+  const val=parseFloat(input.value);
+  if(!val||val<=0){toast('Ingresa un monto válido','r');return;}
+  cashPools[port]=(cashPools[port]||0)+val;
+  input.value='';
+  renderAll();
+  toast(`+$${val.toLocaleString()} ${port==='trii'?'COP':'USD'} depositado al Cash Pool ✓`,'g');
+}
+
+function cashOut(port){
+  const input=document.getElementById(`cp-${port}-input`);
+  const val=parseFloat(input.value);
+  const unit=port==='trii'?'COP':'USD';
+  const pool=cashPools[port]||0;
+  if(!val||val<=0){
+    // If no amount, cash out everything
+    if(pool<=0){toast('No hay cash disponible para retirar','r');return;}
+    if(!confirm(`¿Retirar TODO el cash disponible ($${port==='trii'?Math.round(pool).toLocaleString('es-CO'):pool.toFixed(2)} ${unit}) del portafolio?`)) return;
+    cashPools[port]=0;
+    renderAll();
+    toast(`💸 $${port==='trii'?Math.round(pool).toLocaleString('es-CO'):pool.toFixed(2)} ${unit} retirado del portafolio ✓`,'a');
+    return;
+  }
+  if(val>pool){toast(`Cash insuficiente. Disponible: $${port==='trii'?Math.round(pool).toLocaleString('es-CO'):pool.toFixed(2)} ${unit}`,'r');return;}
+  cashPools[port]=pool-val;
+  input.value='';
+  renderAll();
+  toast(`💸 $${val.toLocaleString()} ${unit} retirado (Cashout) ✓`,'a');
+}
+
+// ─────────────────────────────────────────────
+// TABS
+// ─────────────────────────────────────────────
+function showTab(id,elTab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  elTab.classList.add('on');
+  const panel=document.getElementById('p-'+id);
+  if(panel) panel.classList.add('on');
+  if(id==='trii')   renderTrii();
+  if(id==='arq')    renderArq();
+  if(id==='cripto') renderCripto();
+  if(id==='fondos') renderFondos();
+  if(id==='resumen') renderResumen();
+  if(id==='trii'||id==='arq') setTimeout(()=>drawHeroChart(id,'1W'),150);
+}
+
+// ─────────────────────────────────────────────
+// MODAL HELPERS
+// ─────────────────────────────────────────────
+function showModal(title,body,btns){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').innerHTML=body;
+  document.getElementById('modal-btns').innerHTML=btns.map(b=>`<button class="mbtn ${b.cls}" onclick="${b.fn}">${b.text}</button>`).join('');
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+
+// ─────────────────────────────────────────────
+// DOM HELPERS
+// ─────────────────────────────────────────────
+function el(id){ return document.getElementById(id); }
+function set(id,txt){ const e=document.getElementById(id); if(e) e.textContent=txt; }
+function setStyle(id,txt,styles){ const e=document.getElementById(id); if(!e) return; e.textContent=txt; Object.assign(e.style,styles); }
+function setBadge(id,txt,color,bg){ const e=document.getElementById(id); if(!e) return; e.textContent=txt; e.style.color=color; e.style.background=bg; }
+
+// ─────────────────────────────────────────────
+// SAVE HTML
+// ─────────────────────────────────────────────
+function saveHTML(){
+  let html = document.documentElement.outerHTML;
+
+  // Build the state block as a concatenated string (no template literal to avoid marker collision)
+  const BEGIN = '/*CRSV_BEGIN*/';
+  const END   = '/*CRSV_END*/';
+  const parts = [
+    BEGIN,
+    'let TRM = ' + TRM + ';',
+    'let triiPos = ' + JSON.stringify(triiPos) + ';',
+    'let arqPos = ' + JSON.stringify(arqPos) + ';',
+    'let criptoPos = ' + JSON.stringify(criptoPos) + ';',
+    'let fondos = ' + JSON.stringify(fondos) + ';',
+    'let monthlyCuts = ' + JSON.stringify(monthlyCuts) + ';',
+    'let cashPools = ' + JSON.stringify(cashPools) + ';',
+    'let sortOrder = ' + JSON.stringify(sortOrder) + ';',
+    END
+  ];
+  const newBlock = parts.join('\n');
+
+  if(html.indexOf(BEGIN) !== -1){
+    // Replace existing state block
+    const bIdx = html.indexOf(BEGIN);
+    const eIdx = html.indexOf(END) + END.length;
+    html = html.substring(0, bIdx) + newBlock + html.substring(eIdx);
+  }
+
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'portfolio-camilo-' + new Date().toISOString().slice(0,10) + '.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  toast('\uD83D\uDCBE HTML guardado con todos los datos ✓','g');
+}
+// ─────────────────────────────────────────────
+// TOAST
+// ─────────────────────────────────────────────
+function toast(msg,type='b'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className=`toast on ${type}`;
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('on'),3500);
+}
+
+// ─────────────────────────────────────────────
+// AUTO REFRESH + INIT
+// ─────────────────────────────────────────────
+setInterval(()=>{ if(!document.hidden) doRefresh(); }, 60000);
+setInterval(updateClock, 30000);
+
+(async function init(){
+  updateClock();
+  // Restore API key
+  if(FINNHUB_KEY){
+    document.getElementById('api-banner').style.display='none';
+    document.getElementById('api-key-input').value=FINNHUB_KEY;
+    document.getElementById('p-api').textContent='Finnhub ✓';
+    document.getElementById('p-api').style.color='var(--g)';
+  }
+  // Restore any manual prices saved on positions back into liveP
+  [...triiPos, ...arqPos].forEach(pos => {
+    if(pos.manualPrice){
+      const isTrii = triiPos.includes(pos);
+      const priceCOP = pos.manualPrice; // always COP for Trii
+      liveP[pos.ticker] = {
+        price: isTrii ? priceCOP : pos.manualPrice,
+        prev: pos.entry,
+        change: ((pos.manualPrice - pos.entry) / pos.entry * 100),
+        manual: true
+      };
+    }
+  });
+  // Render immediately with entry prices (no network needed)
+  renderAll();
+  // Then fetch live prices
+  if(FINNHUB_KEY) await doRefresh();
+})();
+</script>
+</body>
+</html>
